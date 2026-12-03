@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 570" role="img" aria-labelledby="title desc">
+<title id="title">Isolated flyback converter system architecture</title>
+<desc id="desc">30 to 60 V DC input drives a low-side MOSFET and RM12 transformer. A secondary rectifier and output capacitor produce 48 V. Arduino PI controller drives MOSFET through the interface board and gate driver. Output divider to Arduino feedback makes the overall controller non-isolated if grounds are shared.</desc>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#326986"/></marker>
+  <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#387e74"/></marker>
+  <style>
+   .t{font-family:Arial,Helvetica,sans-serif;fill:#233c4d} .title{font-size:21px;font-weight:700}.h{font-size:16px;font-weight:700}.s{font-size:13px}.xs{font-size:12px}.box{stroke:#b8d1df;stroke-width:1.6;fill:#f6fafc}.sw{fill:#e9f2f7;stroke:#73a3bc;stroke-width:1.7}.out{fill:#ecf8f5;stroke:#73b9ac;stroke-width:1.7}.p{fill:none;stroke:#326986;stroke-width:2.5;marker-end:url(#arr)}.f{fill:none;stroke:#387e74;stroke-width:2.5;marker-end:url(#arr2)}.dash{stroke:#cf9d5b;stroke-dasharray:7,7;stroke-width:2}
+  </style>
+</defs>
+<rect x="1" y="1" width="1118" height="568" rx="12" fill="white" stroke="#d9e6ed" stroke-width="2"/>
+<text class="t title" x="40" y="45">Flyback Power Stage &amp; Digital Voltage Control</text>
+<text class="t s" x="40" y="70">System-level architecture · 30–60 V DC in · 48 V / 100 W design target · 100 kHz switching</text>
+<rect x="36" y="115" width="185" height="110" rx="10" class="box"/>
+<text class="t h" x="128" y="150" text-anchor="middle">DC Input</text><text class="t" x="128" y="177" text-anchor="middle">30–60 V</text><text class="t s" x="128" y="199" text-anchor="middle">Input filtering</text>
+<rect x="270" y="115" width="197" height="110" rx="10" class="sw"/>
+<text class="t h" x="368" y="145" text-anchor="middle">Primary Switch</text><text class="t s" x="368" y="173" text-anchor="middle">Low-side 200 V MOSFET</text><text class="t s" x="368" y="195" text-anchor="middle">Magnetizing current control</text>
+<rect x="518" y="115" width="200" height="110" rx="10" class="sw"/>
+<text class="t h" x="618" y="145" text-anchor="middle">Flyback Transformer</text><text class="t s" x="618" y="173" text-anchor="middle">RM12 / N87 ferrite</text><text class="t s" x="618" y="195" text-anchor="middle">1:1 · Lm ≈ 90–93 µH</text>
+<rect x="770" y="115" width="160" height="110" rx="10" class="out"/>
+<text class="t h" x="850" y="146" text-anchor="middle">Secondary Stage</text><text class="t s" x="850" y="172" text-anchor="middle">200 V rectifier diode</text><text class="t s" x="850" y="194" text-anchor="middle">70.5 µF nominal C</text>
+<rect x="966" y="115" width="118" height="110" rx="10" class="out"/>
+<text class="t h" x="1025" y="145" text-anchor="middle">DC Output</text><text class="t" x="1025" y="173" text-anchor="middle" font-size="20" font-weight="700">48 V</text><text class="t s" x="1025" y="195" text-anchor="middle">100 W target</text>
+<path class="p" d="M221 170 H270"/><path class="p" d="M467 170 H518"/><path class="p" d="M718 170 H770"/><path class="p" d="M930 170 H966"/>
+<path class="dash" d="M744 92 V242"/><text class="t xs" x="744" y="87" text-anchor="middle">Magnetic isolation barrier</text>
+<rect x="36" y="316" width="228" height="118" rx="10" class="sw"/>
+<text class="t h" x="150" y="347" text-anchor="middle">Arduino Uno · PI</text><text class="t s" x="150" y="373" text-anchor="middle">48 V reference / ADC A0</text><text class="t s" x="150" y="394" text-anchor="middle">D9 hardware PWM 100 kHz</text><text class="t s" x="150" y="415" text-anchor="middle">500 Hz control update</text>
+<rect x="307" y="316" width="212" height="118" rx="10" class="box"/>
+<text class="t h" x="413" y="346" text-anchor="middle">Blue Interface Board</text><text class="t s" x="413" y="372" text-anchor="middle">JP3: external PWM</text><text class="t s" x="413" y="393" text-anchor="middle">JP2: q₁ → qL</text><text class="t s" x="413" y="414" text-anchor="middle">JP1: qH → GND</text>
+<rect x="565" y="316" width="166" height="118" rx="10" class="box"/>
+<text class="t h" x="648" y="349" text-anchor="middle">Gate Driver</text><text class="t s" x="648" y="376" text-anchor="middle">12 V low-side drive</text><text class="t s" x="648" y="400" text-anchor="middle">LO → external FET</text>
+<path class="p" d="M264 376 H307"/><path class="p" d="M519 376 H565"/><path class="p" d="M648 316 V270 H367 V225"/>
+<rect x="798" y="316" width="286" height="118" rx="10" class="out"/>
+<text class="t h" x="941" y="346" text-anchor="middle">Voltage Feedback</text><text class="t s" x="941" y="371" text-anchor="middle">220 kΩ / 10 kΩ divider</text><text class="t s" x="941" y="394" text-anchor="middle">48 V → ≈2.09 V at Arduino A0</text><text class="t s" x="941" y="415" text-anchor="middle">Optional ADC filtering</text>
+<path class="f" d="M1025 225 V266 H941 V316"/>
+<path class="f" d="M798 380 H774 V481 H150 V434"/>
+<rect x="36" y="470" width="1048" height="68" rx="8" fill="#fff8ed" stroke="#e8c999"/>
+<text class="t s" x="55" y="495" font-weight="700">Isolation note</text>
+<text class="t s" x="55" y="516">The transformer separates primary and secondary power paths. A direct feedback-ground connection to the Arduino bridges that barrier.</text>
+</svg>
