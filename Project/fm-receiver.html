@@ -1,0 +1,231 @@
+<!DOCTYPE HTML>
+<!--
+  FM Receiver case study • HTML5 UP Spectral compatible
+  Spectral by HTML5 UP: https://html5up.net/spectral (CCA 3.0)
+  Figures use descriptive technical captions without document-source labels.
+-->
+<html lang="en">
+<head>
+  <title>FM Superheterodyne Receiver | John Youkhana</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="An ECE 453 FM superheterodyne receiver engineering project: varactor VCO, doubly balanced mixer, matched 10.7 MHz IF filter, NJM14570 quadrature demodulator, RF simulations and lab characterization." />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    /* Scoped additions to the existing HTML5 UP Spectral portfolio. */
+    .fmrx-page { color:#363944; max-width:1050px; margin:0 auto; }
+    .fmrx-page p { line-height:1.82; margin-bottom:1.15em; }
+    .fmrx-page h3 { margin:2.2em 0 .65em; color:#293747; }
+    .fmrx-page h4 { margin:1.55em 0 .55em; color:#3c4f60; }
+    .fmrx-page .lead { font-size:1.105em; line-height:1.8; max-width:970px; }
+    .fmrx-page .eyebrow { font-size:.79em; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#587b8d; margin:0 0 .5em; }
+    .fmrx-page .intro-notes { font-size:.91em; color:#62717d; }
+    .fmrx-page .intro-notes span+span:before { content:'\00b7'; margin:0 .55em; }
+    .fmrx-page .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1em; margin:1.6em 0 2em; }
+    .fmrx-page .metric { border:1px solid #dce4ea; border-radius:9px; background:#f7fafc; padding:1.15em 1em; min-width:0; }
+    .fmrx-page .metric .number { display:block; color:#244c65; font-size:1.28em; line-height:1.32; font-weight:700; overflow-wrap:anywhere; }
+    .fmrx-page .metric .caption { display:block; color:#63717e; font-size:.73em; letter-spacing:.025em; line-height:1.5; margin-top:.48em; }
+    .fmrx-page .project-links { display:flex; flex-wrap:wrap; gap:.75em; align-items:center; margin:1.2em 0 2em; }
+    .fmrx-page .project-links .button { margin:0; border-bottom:0; }
+    .fmrx-page .contents { border:1px solid #dee5e9; background:#fafcfd; padding:1.25em 1.4em; border-radius:8px; margin:1.8em 0 2.4em; }
+    .fmrx-page .contents strong { display:block; margin-bottom:.7em; font-size:1.06em; }
+    .fmrx-page .contents ul { margin:0; padding-left:1.45em; columns:2; }
+    .fmrx-page .contents li { padding:0 .5em .34em 0; break-inside:avoid; }
+    .fmrx-page .contents a, .fmrx-page .bottom-nav a { color:#2d627d; border-bottom-color:#aac2cf; }
+    .fmrx-page .figure { margin:1.6em 0 2.3em; }
+    .fmrx-page .figure img { display:block; width:100%; height:auto; border:1px solid #dce6eb; border-radius:9px; background:#fff; }
+    .fmrx-page .figure figcaption { text-align:center; color:#64717c; font-size:.87em; line-height:1.65; margin-top:.65em; }
+    .fmrx-page .equation { text-align:center; background:#f7fafc; border-left:3px solid #52829a; border-radius:0 6px 6px 0; padding:1em .6em; margin:1.4em 0; font:1.14em/1.7 Georgia,'Times New Roman',serif; overflow-x:auto; }
+    .fmrx-page .callout { background:#f5f9fb; border-left:3px solid #4c8199; border-radius:0 6px 6px 0; padding:1.05em 1.3em; margin:1.35em 0 1.9em; }
+    .fmrx-page .callout p:last-child { margin-bottom:0; }
+    .fmrx-page .callout strong { color:#28576d; }
+    .fmrx-page .table-wrap { overflow-x:auto; margin-bottom:1.75em; }
+    .fmrx-page table { width:100%; min-width:530px; margin:1em 0; }
+    .fmrx-page th, .fmrx-page td { vertical-align:top; }
+    .fmrx-page .fineprint { color:#65727d; font-size:.88em; }
+    .fmrx-page .tag { display:inline-block; border-radius:30px; border:1px solid #d4e4ea; background:#f0f7f9; color:#376175; padding:.25em .75em; font-size:.81em; margin:.2em .4em .2em 0; }
+    .fmrx-page .timeline { border-left:2px solid #c3d9e2; margin:1.5em 0 2em .4em; padding-left:1.35em; }
+    .fmrx-page .timeline > div { position:relative; margin-bottom:1.2em; }
+    .fmrx-page .timeline > div:before { content:''; position:absolute; left:-1.65em; top:.38em; width:11px; height:11px; border-radius:50%; background:#4c8199; border:2px solid #fff; box-shadow:0 0 0 1px #aacbd8; }
+    .fmrx-page .timeline strong { display:block; color:#2d5367; }
+    .fmrx-page .timeline span { display:block; color:#62717d; line-height:1.6; font-size:.95em; }
+    .fmrx-page .bottom-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em; margin:2.3em 0; }
+    @media screen and (max-width:850px) { .fmrx-page .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .fmrx-page .contents ul { columns:1; } }
+    @media screen and (max-width:580px) { .fmrx-page .metrics { gap:.6em; } .fmrx-page .metric { padding:.8em; } .fmrx-page .metric .number { font-size:1.04em; } .fmrx-page .figure figcaption { text-align:left; } }
+
+    /* Technical figures and illustrative diagrams. */
+    .fmrx-page .hero-figure { max-width:770px; margin:1.5em auto 2.5em; }
+    .fmrx-page .hero-figure img { border:0; border-radius:0; }
+    .fmrx-page .figure-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4em; margin:1.7em 0 2em; align-items:start; }
+    .fmrx-page .figure-grid > figure { min-width:0; margin:0; }
+    .fmrx-page .figure img, .fmrx-page .figure-grid img { display:block; max-width:100%; height:auto; border:1px solid #e0e7ec; border-radius:7px; background:#fff; }
+    .fmrx-page .figure a, .fmrx-page .figure-grid a { display:block; border-bottom:0; }
+    .fmrx-page .figure-grid figcaption { color:#64717c; font-size:.85em; line-height:1.7; margin-top:.65em; }
+    .fmrx-page .figure-grid .wide { grid-column:1/-1; }
+    .fmrx-page .source-note { color:#6b7680; font-size:.82em; }
+    @media screen and (max-width:700px) { .fmrx-page .figure-grid { grid-template-columns:1fr; gap:1.3em; } }
+  </style>
+</head>
+<body class="is-preload">
+ <div id="page-wrapper">
+  <header id="header">
+   <h1><a href="../index.html">John Youkhana</a></h1>
+   <nav id="nav"><ul><li class="special"><a href="#menu" class="menuToggle"><span>Menu</span></a>
+    <div id="menu"><ul><li><a href="../index.html">Home</a></li><li><a href="../aboutme.html">About Me</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../coursework.html">Courses</a></li></ul></div>
+   </li></ul></nav>
+  </header>
+  <article id="main">
+   <header><h2>FM Superheterodyne Receiver</h2><p>RF Frequency Conversion &bull; 10.7 MHz IF Filtering &bull; Quadrature Demodulation</p></header>
+   <section class="wrapper style5"><div class="inner fmrx-page">
+    <p class="eyebrow">ECE 453 &middot; Wireless Communication Systems &middot; Fall 2026</p>
+    <h3 style="margin-top:.4em">From radio-frequency signals to recovered audio</h3>
+    <p class="lead">In ECE 453, my lab partner and I built and integrated a <strong>working FM superheterodyne receiver</strong>. The system translates an incoming RF signal to a <strong>10.7 MHz intermediate frequency (IF)</strong>, selects it with a matched ceramic filter, and uses a custom-designed <strong>NJM14570 quadrature-demodulator PCB</strong> to recover the audio. In final testing, we successfully heard <strong>both a generated test tone and voice transmitted by our FM transmitter</strong> through the receiver.</p>
+    <p>The project brought together oscillator design, frequency conversion, S-parameter analysis, impedance matching, RF PCB layout, and analog demodulation. We studied the architecture of the <strong>mixer and amplifier in Keysight ADS</strong> and used <strong>lab-provided mixer and amplifier modules</strong> in the integrated receiver. Our own hardware work included the oscillator, IF matching/filter assembly, and custom demodulator PCB; the final result demonstrated the complete signal chain rather than just individual circuit simulations.</p>
+    <p class="intro-notes"><span>Keysight ADS</span><span>Autodesk Fusion / Eagle</span><span>RF Measurement</span><span>Working Tone + Voice Reception</span><span>Custom Demodulator PCB</span></p>
+    <div class="project-links">
+      <a class="button primary small" href="#architecture">Explore the Design</a>
+      <a class="button small" href="#measurements">Measurements &amp; Results</a>
+      <a class="button small" href="../projects.html">All Projects</a>
+    </div>
+<figure class="figure hero-figure">
+      <a href="../images/projects/fm-receiver/fm-system-architecture.png" target="_blank" rel="noopener" aria-label="View the complete FM transmitter and receiver architecture">
+        <img src="../images/projects/fm-receiver/fm-system-architecture.png" alt="Complete FM system architecture showing a voice-modulated transmitter and a receiver with frequency downconversion, IF filtering, IF amplification, and demodulation" loading="eager" decoding="async" />
+      </a>
+      <figcaption><strong>Complete FM transmitter and receiver architecture.</strong> The receiver translates the incoming FM signal to a fixed intermediate frequency, filters and amplifies it, and recovers the audio through quadrature demodulation.</figcaption>
+    </figure>
+    <div class="metrics" aria-label="Receiver project highlights">
+     <div class="metric"><span class="number">10.7 MHz</span><span class="caption">INTERMEDIATE FREQUENCY<br />Ceramic filter and demodulator</span></div>
+     <div class="metric"><span class="number">Tone + voice</span><span class="caption">RECOVERED AUDIO<br />Final receiver bench test</span></div>
+     <div class="metric"><span class="number">≈3 dB</span><span class="caption">MATCHED IF FILTER LOSS<br />ADS simulation, not bench-tested</span></div>
+     <div class="metric"><span class="number">2.41 × 0.94 in</span><span class="caption">DEMODULATOR PCB<br />Two-layer layout footprint</span></div>
+    </div>
+    <div class="callout"><p><strong>Verified receiver outcome.</strong> In our completed Lab 9 integration, the receiver successfully recovered an applied test tone and voice transmitted from our FM transmitter. This is a <strong>qualitative audio-reception result</strong>; sensitivity, audio distortion, signal-to-noise ratio, and overall receiver gain were not quantified. The mixer and external amplifier used for integration were <strong>provided by the lab</strong>; our ADS work examined corresponding circuit architectures and performance tradeoffs.</p></div>
+    <nav class="contents" aria-label="On this page">
+      <strong>Explore the design</strong>
+      <ul>
+       <li><a href="#architecture">1. Receiver architecture</a></li>
+       <li><a href="#oscillator">2. Local oscillator and tuning</a></li>
+       <li><a href="#mixer">3. Mixer and frequency conversion</a></li>
+       <li><a href="#filter">4. IF filter and impedance matching</a></li>
+       <li><a href="#demodulator">5. Quadrature demodulator and PCB</a></li>
+       <li><a href="#amplifier">6. IF amplifier analysis</a></li>
+       <li><a href="#measurements">7. Measurements and validation</a></li>
+       <li><a href="#lessons">8. Engineering tradeoffs</a></li>
+      </ul>
+    </nav>
+
+    <h3 id="architecture">1. Receiver Architecture</h3>
+    <p>FM broadcasts encode audio in changes to the instantaneous carrier frequency. The receiver therefore needs both frequency-selective RF processing and a demodulator that can convert frequency deviation into an audio-frequency output. Our system follows a <strong>single-conversion superheterodyne</strong> architecture: a mixer shifts the received RF signal to a fixed 10.7 MHz IF, where a ceramic filter provides channel selection before the signal reaches the demodulator. A local oscillator supplies the mixing frequency, and an IF amplifier restores useful signal level before demodulation. The functional sequence matches the mixer and amplifier architectures we explored in ADS, even though the <em>physical mixer and amplifier modules were supplied by the lab</em>.</p>
+    <figure class="figure"><img src="../images/projects/fm-receiver/receiver-architecture.svg" alt="Receiver block diagram: RF input to mixer driven by VCO, matched 10.7 MHz IF filter, amplifier, NJM14570 quadrature demodulator, and audio output" width="1180" height="450"/><figcaption>Original system-level illustration of the receiver we integrated. Both the mixer and amplifier were lab-provided modules; their operating principles were studied using ADS circuit models.</figcaption></figure>
+    <div class="table-wrap"><table><thead><tr><th>Block</th><th>Function in the receiver</th></tr></thead><tbody>
+     <tr><td>Local oscillator (LO)</td><td>Generates a tunable reference for frequency conversion; constructed around a Colpitts VCO concept.</td></tr>
+     <tr><td>Doubly balanced mixer (lab-provided)</td><td>Produces sum, difference, and nonideal spurious frequencies from RF and LO inputs; studied through ADS and an earlier bench characterization.</td></tr>
+     <tr><td>10.7 MHz IF filter</td><td>Passes the desired IF band while rejecting other mixer products.</td></tr>
+     <tr><td>IF gain stage (lab-provided)</td><td>Raises the 10.7 MHz IF signal level before detection. We analyzed a comparable feedback-amplifier architecture in ADS.</td></tr>
+     <tr><td>NJM14570 demodulator</td><td>Converts frequency-dependent phase shift into recovered audio, with an external tuned network.</td></tr>
+    </tbody></table></div>
+
+    <h3 id="oscillator">2. Local Oscillator: Tunable VCO and Buffering</h3>
+    <p>Earlier oscillator work established how resonant networks and amplifier feedback determine oscillation. The lab sequence began with a <strong>10.245 MHz crystal-controlled Colpitts oscillator</strong> and then explored a <strong>varactor-tuned LC VCO</strong>. In the VCO, the quartz resonator is replaced by an inductor and a reverse-biased varactor, making the frequency adjustable through a DC tuning voltage.</p>
+    <div class="equation">f<sub>0</sub> ≈ 1 / (2π√(L C<sub>eq</sub>))</div>
+    <p>The VCO design used a <strong>47 nH tank inductor</strong> and a pair of back-to-back varactor diodes. As reverse-bias voltage changes the effective capacitance, the oscillation frequency shifts. A common-collector buffer reduces loading by low-impedance RF instruments or subsequent stages, helping prevent the output connection from pulling the oscillator frequency.</p>
+    <p>The fixed-frequency crystal experiment and the tunable VCO are related oscillator studies; the crystal frequency is <em>not</em> presented as the tunable LO frequency for every received channel.</p>
+<figure class="figure "><a href="../images/projects/fm-receiver/vco-manual-0.png" target="_blank" rel="noopener" aria-label="Open full-size reference ads schematic of the varactor-tuned colpitts oscillator with emitter-follower output buffer"><img src="../images/projects/fm-receiver/vco-manual-0.png" alt="Reference ADS schematic of the varactor-tuned Colpitts oscillator with emitter-follower output buffer" loading="lazy" decoding="async" /></a><figcaption><strong>Oscillator architecture reference.</strong> Varactor-tuned Colpitts oscillator topology with an active output buffer. The tunable tank determines oscillator frequency while the buffer reduces loading.</figcaption></figure>
+
+    <h3 id="mixer">3. Mixer Characterization and Frequency Conversion</h3>
+    <p>A doubly balanced diode-ring mixer combines the incoming RF waveform with the LO. We studied the <strong>four-diode switching-ring architecture</strong> in our RF coursework and ADS-based analysis: the LO changes which diode pair conducts, effectively alternating the RF signal polarity at the IF port. Ideally, this operation produces sum and difference frequencies, while practical switching elements also generate LO leakage, harmonics, and higher-order mixing products. The <strong>mixer used in the completed receiver was supplied by the lab</strong>, rather than designed or fabricated by us.</p>
+    <div class="equation">f<sub>IF</sub> = |f<sub>RF</sub> − f<sub>LO</sub>|</div>
+    <p>During our separate mixer-characterization experiment, a <strong>100 MHz RF input</strong> at <strong>−20 dBm</strong> and an <strong>89.3 MHz LO</strong> produced the desired <strong>10.7 MHz IF</strong> component at <strong>−28.43 dBm</strong>. The measured difference is an approximately <strong>8.43 dB conversion loss</strong> at that test point.</p>
+    <div class="equation">L<sub>conv</sub> = P<sub>RF</sub> − P<sub>IF</sub> = (−20) − (−28.43) = 8.43 dB</div>
+    <p>Because another input frequency can produce the same difference-frequency output, image rejection and filtering are important. The numerical conversion loss comes from a separate mixer characterization, <strong>not</strong> from the entire receiver or a claim that we built the mixer itself.</p>
+
+<figure class="figure"><a href="../images/projects/fm-receiver/mixer-diode-ring-schematic.svg" target="_blank" rel="noopener" aria-label="Open full-size double-balanced diode-ring mixer functional schematic"><img src="../images/projects/fm-receiver/mixer-diode-ring-schematic.svg" alt="Functional schematic of a transformer-balanced four-diode mixer, with RF, LO, and 10.7 MHz IF ports" loading="lazy" decoding="async" /></a><figcaption><strong>Doubly-balanced mixer circuit topology.</strong> Transformer-balanced RF and LO signals drive a four-diode switching ring, generating the desired 10.7 MHz IF component alongside other mixing products. Clean schematic redraw of the topology studied in ADS, not an exported ADS screenshot.</figcaption></figure>
+<figure class="figure "><a href="../images/projects/fm-receiver/mixer-spectrum.jpg" target="_blank" rel="noopener" aria-label="Open full-size spectrum-analyzer measurement of mixer products showing multiple frequency products"><img src="../images/projects/fm-receiver/mixer-spectrum.jpg" alt="Spectrum-analyzer capture showing multiple RF mixer products" loading="lazy" decoding="async" /></a><figcaption><strong>Bench characterization of the diode-ring mixer.</strong> Spectrum-analyzer capture illustrating desired mixer conversion products and additional spurious components. The 10.7 MHz conversion-loss measurement used a separate test condition.</figcaption></figure>
+
+    <h3 id="filter">4. Matched 10.7 MHz IF Filter</h3>
+    <p>We selected the <strong>Murata SFELF10M7EA00-B0</strong> ceramic filter, specified for approximately <strong>300 Ω</strong> source and load terminations. The measurement setup used 50 Ω ports, so directly connecting the filter introduces reflections and changes its frequency response. We used Keysight ADS and the filter's S-parameter data to develop impedance-transforming networks on both sides of the ceramic device.</p>
+    <p>Each matching network used a high-pass L topology with a <strong>133.04 pF series capacitor</strong> and a <strong>2 µH shunt inductor</strong>; the two networks were arranged as mirror images. The inductors were wound using magnet wire on toroidal cores and assembled on a laboratory fixture.</p>
+    <div class="equation">Γ = (Z<sub>in</sub> − Z<sub>0</sub>) / (Z<sub>in</sub> + Z<sub>0</sub>)</div>
+    <p>ADS simulation predicted a passband around <strong>10.7 MHz</strong> with a peak insertion loss of approximately <strong>3 dB</strong>. Our first assembled fixture did <strong>not</strong> produce a reliable VNA response, and insulation remaining on the magnet-wire ends was suspected of causing poor electrical contact. The later receiver nevertheless <strong>successfully recovered tone and voice audio</strong>, demonstrating that the integrated signal chain operated. Those listening tests do not, by themselves, establish the matched filter's standalone insertion loss or 3 dB bandwidth. We also noted a <strong>13 dBm</strong> reading associated with the matching-network measurement; its precise power reference/test point should be recorded before using it to calculate gain or loss.</p>
+<div class="figure-grid"><figure class="figure "><a href="../images/projects/fm-receiver/if-matching-network.png" target="_blank" rel="noopener" aria-label="Open full-size keysight ads schematic of mirrored 50 ohm to 300 ohm matching networks around the if ceramic filter"><img src="../images/projects/fm-receiver/if-matching-network.png" alt="Keysight ADS schematic of mirrored 50 ohm to 300 ohm matching networks around the IF ceramic filter" loading="lazy" decoding="async" /></a><figcaption><strong>IF matching circuit (ADS).</strong> Mirrored 133.04 pF / 2 µH impedance-matching networks interfacing 50 Ω equipment with the 300 Ω, 10.7 MHz ceramic IF filter.</figcaption></figure>
+<figure class="figure "><a href="../images/projects/fm-receiver/if-filter-response.png" target="_blank" rel="noopener" aria-label="Open full-size ads s-parameter frequency response showing the matched 10.7 mhz filter passband"><img src="../images/projects/fm-receiver/if-filter-response.png" alt="ADS S-parameter frequency response showing the matched 10.7 MHz filter passband" loading="lazy" decoding="async" /></a><figcaption><strong>Simulated IF response.</strong> Simulated 10.7 MHz passband and approximately 3 dB insertion loss for the matched ceramic IF filter; simulation only.</figcaption></figure></div>
+    <div class="callout"><p><strong>Why impedance matching mattered:</strong> A filter's published center frequency and bandwidth do not guarantee the same response in a mismatched 50 Ω system. The source and load impedances become part of the effective filter design, while small soldering and connection errors can dominate the response in hardware.</p></div>
+<figure class="figure "><a href="../images/projects/fm-receiver/if-filter-vna.jpg" target="_blank" rel="noopener" aria-label="Open full-size photograph of the vna screen during the initial if filter fixture test"><img src="../images/projects/fm-receiver/if-filter-vna.jpg" alt="Photograph of the VNA screen during the initial IF filter fixture test" loading="lazy" decoding="async" /></a><figcaption><strong>Initial physical IF-filter evaluation.</strong> Initial VNA measurement of the assembled filter before connection troubleshooting. The response was unreliable and is not used as a verified loss or bandwidth measurement.</figcaption></figure>
+
+    <h3 id="demodulator">5. NJM14570 Quadrature Demodulator and PCB Design</h3>
+    <p>Our custom demodulator board was developed in <strong>Autodesk Fusion's Eagle electronics workspace</strong> around the <strong>NJM14570</strong>. The IC contains the necessary IF amplification and mixing functions; we added an external resonant network, output low-pass filter, supply decoupling, RF input connection, and a <strong>3.5 mm audio jack</strong>.</p>
+    <div class="figure-grid">
+      <figure class="figure">
+        <a href="../images/projects/fm-receiver/njm14570-demodulator-circuit.png" target="_blank" rel="noopener" aria-label="Open the NJM14570 quadrature demodulator circuit">
+          <img src="../images/projects/fm-receiver/njm14570-demodulator-circuit.png" alt="NJM14570 FM quadrature demodulator circuit with IF input, tunable 2.2 microhenry resonant network, supply decoupling, and audio output" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><strong>NJM14570 demodulator circuit.</strong> The IF signal drives the integrated quadrature detector, while the external resonant network and trimming capacitor set the frequency-sensitive phase response.</figcaption>
+      </figure>
+      <figure class="figure">
+        <a href="../images/projects/fm-receiver/demod-pcb-3d.png" target="_blank" rel="noopener" aria-label="Open the custom quadrature demodulator PCB rendering">
+          <img src="../images/projects/fm-receiver/demod-pcb-3d.png" alt="Three-dimensional PCB rendering of the custom NJM14570 FM quadrature demodulator board" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><strong>Custom quadrature demodulator PCB.</strong> Three-dimensional CAD rendering showing component placement, board connections, and the compact two-layer implementation.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="figure"><img src="../images/projects/fm-receiver/quadrature-principle.svg" alt="Quadrature FM demodulator principle showing the direct IF path and parallel RLC phase-shift path entering the NJM14570 demodulator" width="980" height="360"/><figcaption>Original conceptual drawing of the FM quadrature demodulator. The trimmer adjusts resonance toward the 10.7 MHz center frequency.</figcaption></figure>
+    <p>Quadrature detection works by comparing an incoming IF signal with a second copy that has passed through a tuned phase-shifting network. The phase difference is nominally 90° at resonance; small changes in instantaneous IF frequency change that phase difference. The demodulator converts those variations into a baseband voltage.</p>
+    <div class="equation">f<sub>0</sub> = 1 / (2π√(LC))</div>
+    <p>The external tank used a <strong>2.2 µH inductor</strong>, <strong>82 pF fixed capacitor</strong>, and <strong>5–20 pF trimming capacitor</strong>, with a <strong>2.7 kΩ</strong> parallel resistance. Our prelab predicted an adjustment range of roughly <strong>10.6–11.5 MHz</strong> and a tank quality factor near <strong>18</strong>. The trimmer compensates for tolerances so the demodulator can be centered on the 10.7 MHz IF.</p>
+    <p>In PCB layout, we reduced trace lengths near the resonant components, placed the SMA input and audio connector at the board edge, and created copper ground planes on both layers with stitching vias. The design occupied approximately <strong>2.41 × 0.94 inches</strong> and passed the reported electrical-rule checks before fabrication. The PCB CAD layout and the later successful receiver listening test document different stages of the project; the earlier layout view is not a photograph of the assembled circuit.</p>
+<div class="figure-grid"><figure class="figure "><a href="../images/projects/fm-receiver/demod-schematic.png" target="_blank" rel="noopener" aria-label="Open full-size autodesk eagle schematic of the custom njm14570 if demodulator with resonant tank and output filter"><img src="../images/projects/fm-receiver/demod-schematic.png" alt="Autodesk Eagle schematic of the custom NJM14570 IF demodulator with resonant tank and output filter" loading="lazy" decoding="async" /></a><figcaption><strong>FM quadrature demodulator schematic.</strong> Schematic of the NJM14570 quadrature demodulator, resonant tuning network, audio output filter, and supply decoupling.</figcaption></figure>
+<figure class="figure "><a href="../images/projects/fm-receiver/demod-pcb-layout.png" target="_blank" rel="noopener" aria-label="Open full-size cad pcb layout showing copper routing, ground fills, and stitching vias of the njm14570 demodulator"><img src="../images/projects/fm-receiver/demod-pcb-layout.png" alt="CAD PCB layout showing copper routing, ground fills, and stitching vias of the NJM14570 demodulator" loading="lazy" decoding="async" /></a><figcaption><strong>Routed PCB layout.</strong> Two-layer PCB routing with ground pours and stitching vias to maintain short RF return paths.</figcaption></figure></div>
+
+    <h3 id="amplifier">6. Gain and Linearity: IF Amplifier Study</h3>
+    <p>We modeled a <strong>series–shunt feedback BJT amplifier</strong> in ADS to understand the architecture and performance tradeoffs of RF/IF gain stages. The feedback resistor and emitter degeneration set the effective gain and input/output matching. S-parameter simulations tracked forward transmission and return loss, while harmonic-balance analyses examined gain compression and third-order intermodulation. <strong>We did not fabricate this amplifier</strong>: the final receiver used an amplifier module supplied by the lab.</p>
+    <p>The simulated configuration with <strong>R<sub>e</sub> = 5 Ω</strong> and <strong>R<sub>f</sub> ≈ 666.7 Ω</strong> achieved about <strong>21.1 dB small-signal gain</strong> at the analyzed frequencies, while satisfying the simulated return-loss constraints of <strong>S<sub>11</sub>, S<sub>22</sub> &lt; −15 dB</strong>. It also gave the highest reported IIP3 in our comparison, approximately <strong>16.45 dBm</strong>, although a different resistor combination provided the best compression point.</p>
+    <p>These numbers describe the <strong>ADS amplifier model</strong>, not the measured gain or linearity of the supplied amplifier in the complete FM receiver. Using both the mixer and amplifier in the final system made it possible to relate the simulated circuit topologies to real signal conversion and recovery.</p>
+<figure class="figure "><a href="../images/projects/fm-receiver/amplifier-gain.png" target="_blank" rel="noopener" aria-label="Open full-size ads gain-compression plot for a modeled series-shunt feedback bjt rf amplifier"><img src="../images/projects/fm-receiver/amplifier-gain.png" alt="ADS gain-compression plot for a modeled series-shunt feedback BJT RF amplifier" loading="lazy" decoding="async" /></a><figcaption><strong>Amplifier gain compression (ADS).</strong> Simulated gain-compression behavior of the series–shunt feedback BJT amplifier topology; the integrated receiver used a lab-provided amplifier module.</figcaption></figure>
+
+    <h3 id="measurements">7. Validation and Reported Results</h3>
+    <div class="table-wrap"><table><thead><tr><th>Item</th><th>Value / observation</th><th>Evidence type</th></tr></thead><tbody>
+     <tr><td>Intermediate frequency</td><td>10.7 MHz</td><td>Receiver design frequency</td></tr>
+     <tr><td>Mixer conversion</td><td>100 MHz RF and 89.3 MHz LO → 10.7 MHz IF</td><td>Standalone Lab 2 measurement</td></tr>
+     <tr><td>Mixer conversion loss</td><td>Approximately 8.43 dB at −20 dBm RF input</td><td>Standalone Lab 2 measurement</td></tr>
+     <tr><td>Matched IF filter insertion loss</td><td>Approximately 3 dB at passband peak</td><td>ADS simulation; not a measured filter loss</td></tr>
+     <tr><td>Physical IF filter response</td><td>Initial VNA response unreliable; later integrated receiver passed audio</td><td>Initial fixture test and final system validation</td></tr>
+     <tr><td>Matching-network signal reading</td><td>Approximately 13 dBm, as reported during lab testing; measurement reference to confirm</td><td>Reported bench observation (power level, not gain in dB)</td></tr>
+     <tr><td>Demodulator tank</td><td>2.2 µH + 82 pF + 5–20 pF trimmer, Q ≈ 18</td><td>Design and prelab calculation</td></tr>
+     <tr><td>Demodulator PCB</td><td>2.41 × 0.94 in, two-layer ground planes and vias</td><td>Completed CAD layout</td></tr>
+     <tr><td>Broadband amplifier</td><td>≈21.1 dB small-signal gain, ≈16.45 dBm IIP3 for selected values</td><td>ADS simulation, separate Lab 8 study</td></tr>
+     <tr><td>Completed receiver audio</td><td>Successfully recovered a test tone and voice from our FM transmitter</td><td>Final Lab 9 listening test (qualitative)</td></tr>
+    </tbody></table></div>
+    <p>In Lab 9, we tested the FM demodulator with a modulated test tone and then connected the receiver stages for an end-to-end demonstration. We heard both the generated tone and the voice signal from our FM transmitter through the receiver audio output. These functional checks confirmed demodulation and signal-path continuity, but we did not separately quantify sensitivity, audio distortion, or SNR. <strong>Units note:</strong> dBm is an absolute power level; dB expresses a power ratio or gain. A passive matching network cannot have positive power gain, so the reported ~13 dBm reading is retained as a measured power-level observation until its exact test-point context is known.</p>
+    <div class="timeline">
+     <div><strong>Oscillator and mixer foundations</strong><span>Characterized mixers, explored crystal and varactor oscillators, and investigated RF frequency conversion.</span></div>
+     <div><strong>IF filter design and RF characterization</strong><span>Designed 50 Ω ↔ 300 Ω matching networks, simulated a 10.7 MHz response in ADS, and tested the assembled fixture on a VNA.</span></div>
+     <div><strong>Custom demodulator PCB</strong><span>Captured the NJM14570 schematic and routed a compact two-layer board with resonant and audio output components.</span></div>
+     <div><strong>Successful final receiver integration</strong><span>Combined the oscillator, lab-provided mixer and amplifier, IF filter, and custom demodulator; recovered both a generated test tone and voice transmitted from our FM transmitter.</span></div>
+    </div>
+
+    <h3 id="lessons">8. Engineering Tradeoffs and Lessons Learned</h3>
+    <p>The biggest lesson of this project was that RF performance depends on more than the nominal circuit equations. <strong>Impedance matching</strong> determines how much power reaches each stage; <strong>parasitic capacitance</strong> can shift a narrowband resonance; <strong>oscillator loading</strong> can alter tuning; and <strong>nonlinear mixer products</strong> make frequency selection and image rejection necessary.</p>
+    <p>The initial filter fixture reinforced the importance of continuity and solder-joint inspection, particularly with enamel-coated magnet wire. The final listening tests demonstrated that even with functional individual stages, achieving a usable receiver depends on correctly connecting and tuning the <em>entire signal chain</em>. The quadrature demodulator showed how a small trim-capacitor adjustment can shift the resonant frequency and change recovered-audio quality.</p>
+    <div class="callout"><p><strong>Engineering takeaway.</strong> Designing an FM receiver required translating communication theory into practical blocks, then evaluating how well those blocks could work together. The project connected oscillator design, ADS modeling of mixer/amplifier architectures, impedance-matched filtering, RF PCB construction, and a verified end-to-end demonstration of tone and voice reception at 10.7 MHz IF.</p></div>
+    <p class="fineprint"><strong>Project documentation:</strong> ECE 453 Lab 2 (mixer characterization); Lab 4 (FM quadrature demodulator PCB); Lab 6 (varactor VCO); Lab 7 (ceramic IF filter and matching); Lab 8 (amplifier simulation); Lab 9 (FM receiver integration procedure). Partnered laboratory work completed with Shane Morrison.</p>
+    <div class="bottom-nav"><a href="../projects.html">&larr; Back to Projects</a><a href="#main">Back to top &uarr;</a></div>
+   </div></section>
+  </article>
+  <footer id="footer"><ul class="icons">
+   <li><a href="https://www.linkedin.com/in/jyoukhana8580/" class="icon brands fa-linkedin" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn</span></a></li>
+   <li><a href="mailto:jjy45321@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+   <li><a href="https://github.com/jyoukhana4" class="icon brands fa-github" target="_blank" rel="noopener noreferrer"><span class="label">GitHub</span></a></li>
+   </ul><ul class="copyright"><li>&copy; John Youkhana</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+  </footer>
+ </div>
+ <script src="../assets/js/jquery.min.js"></script>
+ <script src="../assets/js/jquery.scrollex.min.js"></script>
+ <script src="../assets/js/jquery.scrolly.min.js"></script>
+ <script src="../assets/js/skel.min.js"></script>
+ <script src="../assets/js/browser.min.js"></script>
+ <script src="../assets/js/breakpoints.min.js"></script>
+ <script src="../assets/js/util.js"></script>
+ <script src="../assets/js/main.js"></script>
+</body>
+</html>

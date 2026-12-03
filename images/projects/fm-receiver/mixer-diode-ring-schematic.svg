@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="570" viewBox="0 0 1240 570" role="img" aria-labelledby="title desc">
+<title id="title">Double-balanced diode-ring RF mixer schematic</title>
+<desc id="desc">Functional circuit topology of a passive double-balanced diode-ring mixer with RF and LO balanced transformer drives and an IF output. Example 100 MHz RF and 89.3 MHz LO translate to a 10.7 MHz difference-frequency IF.</desc>
+<defs>
+ <style>.t{font-family:Arial,Helvetica,sans-serif;fill:#1f3349}.a{font-family:Arial,Helvetica,sans-serif;fill:#557185}.st{stroke:#2b516e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}.sl{stroke:#728da1;stroke-width:2.3;stroke-linecap:round;fill:none}.di{stroke:#294e68;stroke-width:2.2;fill:#d9eaf1}.panel{fill:#f7fafc;stroke:#d6e3eb;stroke-width:2}.node{fill:#235b7a}.tiny{font-size:18px}.med{font-size:21px}.big{font-size:26px;font-weight:bold}.label{font-size:17px;font-weight:bold;letter-spacing:1.1px}</style>
+ <g id="diode"><line x1="-31" y1="0" x2="-13" y2="0" class="st"/><path d="M -13,-13 L 13,0 -13,13 Z" class="di"/><line x1="13" y1="-16" x2="13" y2="16" class="st"/><line x1="13" y1="0" x2="31" y2="0" class="st"/></g>
+</defs>
+<rect x="1" y="1" width="1238" height="568" rx="18" fill="white" stroke="#d8e4e9" stroke-width="2"/>
+<text x="44" y="57" class="t big">Double-balanced diode-ring mixer</text>
+<text x="44" y="89" class="a tiny">Simplified circuit-topology illustration · RF and LO transformer-balanced switching · 10.7 MHz IF example</text>
+<rect x="42" y="128" width="264" height="305" rx="14" class="panel"/>
+<rect x="925" y="128" width="270" height="305" rx="14" class="panel"/>
+<text x="62" y="167" class="t label">RF INPUT</text>
+<text x="62" y="200" class="t big">100 MHz</text>
+<text x="62" y="229" class="a tiny">Test conversion example</text>
+<!-- AC source with conceptual transformer -->
+<circle cx="94" cy="314" r="30" class="st"/><path d="M73 315 Q83 298 94 315 Q106 332 116 313" class="sl"/>
+<text x="76" y="367" class="a tiny">RF</text>
+<path d="M124 314 H146 M146 260 V367 M146 260 C170 246 170 280 146 266 C170 272 170 298 146 287 C170 294 170 316 146 309 C170 321 170 346 146 332 C170 345 170 368 146 357" class="st"/>
+<path d="M204 260 C226 246 226 280 204 266 C226 272 226 298 204 287 C226 294 226 316 204 309 C226 321 226 346 204 332 C226 345 226 368 204 357" class="st"/>
+<path d="M190 252 V373" stroke="#93aebd" stroke-dasharray="5 6" stroke-width="2" />
+<text x="171" y="416" class="a tiny">RF balun</text>
+<path d="M210 260 H335 V198 H490 M210 367 H335 V386 H490" class="st"/>
+<text x="375" y="189" class="a tiny">RF balanced</text>
+<!-- central switching network -->
+<rect x="370" y="128" width="482" height="308" rx="14" fill="#f1f7fa" stroke="#cbdde6" stroke-width="2"/>
+<text x="610" y="167" text-anchor="middle" class="t label">FOUR-DIODE SWITCHING RING</text>
+<!-- ring nodes and diode symbols on diamond; symbol orientations rotate edge-wise -->
+<g class="st"><path d="M548 224 L489 282 L548 340 L607 282 Z"/></g>
+<use href="#diode" transform="translate(519 253) rotate(-45) scale(.67)"/>
+<use href="#diode" transform="translate(577 253) rotate(45) scale(.67)"/>
+<use href="#diode" transform="translate(577 311) rotate(135) scale(.67)"/>
+<use href="#diode" transform="translate(519 311) rotate(225) scale(.67)"/>
+<!-- connection drawing conceptual RF and LO as labeled terminal arrows -->
+<path d="M490 198 H548 V224 M490 386 H548 V340" class="st"/>
+<circle cx="548" cy="224" r="5" class="node"/><circle cx="548" cy="340" r="5" class="node"/>
+<path d="M607 282 H705" class="st"/>
+<path d="M489 282 H440" class="st"/>
+<circle cx="607" cy="282" r="5" class="node"/><circle cx="489" cy="282" r="5" class="node"/>
+<text x="603" y="423" text-anchor="middle" style="fill:#557185;font:16px Arial,Helvetica,sans-serif">Switching diode pairs alternate with LO polarity</text>
+<!-- LO-side conceptual transformer -->
+<text x="948" y="167" class="t label">LOCAL OSCILLATOR</text>
+<text x="948" y="200" class="t big">89.3 MHz</text>
+<text x="948" y="229" class="a tiny">Low-side injection example</text>
+<path d="M840 260 C860 246 860 280 840 266 C860 272 860 298 840 287 C860 294 860 316 840 309 C860 321 860 346 840 332 C860 345 860 368 840 357" class="st"/>
+<path d="M891 260 C911 246 911 280 891 266 C911 272 911 298 891 287 C911 294 911 316 891 309 C911 321 911 346 891 332 C911 345 911 368 891 357" class="st"/>
+<path d="M878 252 V373" stroke="#93aebd" stroke-dasharray="5 6" stroke-width="2" />
+<path d="M840 260 H773 V282 H705 M840 367 H794 V443 H440 V282" class="st"/>
+<path d="M891 315 H946" class="st"/>
+<circle cx="972" cy="315" r="26" class="st"/><path d="M952 315 Q962 299 972 315 Q983 331 992 315" class="sl"/>
+<text x="991" y="367" class="a tiny">LO drive</text>
+<!-- IF output bottom: clear functional extraction, not wiring-level precise -->
+<path d="M567 471 H618" class="sl" stroke-dasharray="6 6"/><path d="M618 464 L631 471 618 478" class="st"/>
+<rect x="648" y="451" width="475" height="79" rx="12" fill="#e9f5f4" stroke="#c7e2de" stroke-width="2"/>
+<text x="673" y="479" class="t med" font-weight="bold">IF output: 10.7 MHz</text>
+<text x="673" y="506" class="a tiny">| fRF − fLO | = | 100 − 89.3 | MHz</text>
+<text x="42" y="552" class="a" style="font:15px Arial,Helvetica,sans-serif">Illustrates the diode-ring/balun architecture analyzed for the receiver. Not an exported ADS screenshot or pin-level wiring diagram.</text>
+</svg>

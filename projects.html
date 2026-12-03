@@ -76,27 +76,6 @@
                 </header>
                 <section class="wrapper style5">
 
-                    <!-- NEW: Independent MAX2606 FM Transmitter -->
-                    <div class="inner project-entry">
-                        <h3><a href="Project/fm-transmitter.html">FM Voice Transmitter</a></h3>
-                        <p>
-                            <a class="image left" href="Project/fm-transmitter.html" aria-label="Read about the FM voice transmitter">
-                                <img src="images/projects/fm-transmitter/pcb-3d.png"
-                                     alt="3D rendering of the MAX2606 FM transmitter PCB"
-                                     loading="lazy" />
-                            </a>
-                            <span class="project-category">Independent RF PCB Design</span>
-                        </p>
-                        <p class="project-description">
-                        Designed a 2-layer FM transmitter PCB in KiCad around the MAX2606 VCO, targeting the 88–108 MHz FM
-                        broadcast band, integrating adjustable carrier tuning, an electret microphone for voice modulation of the FM
-                        carrier, regulated 3.3V LDO supply, and SMA port for connection to test equipment. 
-                        alidated the prototype by characterizing RF performance using a spectrum analyzer. Measuring a 97.5–105.5 MHz
-                        carrier tuning range with −18 to −16 dBm RF output power while observing voice-modulated FM sidebands.
-                        </p>
-                        <hr />
-                    </div>
-
                    <!-- NEW: Synchronous Buck Converter -->
                 <!--     <div class="inner project-entry">
                         <h3><a href="Project/synchronous-buck-portfolio.html">Synchronous Buck Converter</a></h3>
@@ -126,7 +105,7 @@
                                      alt="converter prototype"
                                      loading="lazy" />
                             </a>
-                            <span class="project-category">Power Electronics Lab Project </span>
+                            <span class="project-category">(ECE 469) Power Electronics Lab Project </span>
                         </p>
                         <p class="project-description">
                            Designed and built a 100 W isolated flyback converter for a 
@@ -134,7 +113,56 @@
                            100 kHz MOSFET switching, and Arduino-based digital voltage control.
                         </p>
                         <hr />
-                    </div>                
+                    </div> 
+
+                <div class="inner project-entry">
+                    <h3>
+                        <a href="Project/fm-receiver.html">
+                            FM Superheterodyne Receiver
+                        </a>
+                    </h3>
+                    <p>
+                        <a class="image left" href="Project/fm-receiver.html">
+                            <img src="images/projects/fm-receiver/fm-system-architecture.png"
+                                alt="FM receiver system architecture"
+                                loading="lazy" />
+                        </a>
+                        <span class="project-category">
+                            (ECE 453) Wireless Communication Systems Project
+                        </span>
+                    </p>
+                    <p class="project-description">
+                        Built and integrated a superheterodyne FM receiver
+                        with a 10.7 MHz intermediate frequency, a matched
+                        ceramic IF filter, a varactor-tuned oscillator, and
+                        a custom NJM14570 quadrature demodulator PCB.
+                        Analyzed mixer and amplifier architectures using
+                        Keysight ADS and successfully recovered both a
+                        test tone and voice transmitted by our FM transmitter.
+                    </p>
+                    <hr />
+                </div>
+
+                    <!-- NEW: Independent MAX2606 FM Transmitter -->
+                    <div class="inner project-entry">
+                        <h3><a href="Project/fm-transmitter.html">FM Voice Transmitter</a></h3>
+                        <p>
+                            <a class="image left" href="Project/fm-transmitter.html" aria-label="Read about the FM voice transmitter">
+                                <img src="images/projects/fm-transmitter/pcb-3d.png"
+                                     alt="3D rendering of the MAX2606 FM transmitter PCB"
+                                     loading="lazy" />
+                            </a>
+                            <span class="project-category">Independent RF PCB Design</span>
+                        </p>
+                        <p class="project-description">
+                        Designed a 2-layer FM transmitter PCB in KiCad around the MAX2606 VCO, targeting the 88–108 MHz FM
+                        broadcast band, integrating adjustable carrier tuning, an electret microphone for voice modulation of the FM
+                        carrier, regulated 3.3V LDO supply, and SMA port for connection to test equipment. 
+                        alidated the prototype by characterizing RF performance using a spectrum analyzer. Measuring a 97.5–105.5 MHz
+                        carrier tuning range with −18 to −16 dBm RF output power while observing voice-modulated FM sidebands.
+                        </p>
+                        <hr />
+                    </div>               
                     <!-- Existing projects: descriptions preserved -->
                     <div class="inner project-entry">
                         <h3><a href="Project/control.html">Reaction Wheel Pendulum</a></h3>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="360" viewBox="0 0 980 360" role="img" aria-labelledby="t d">
+<title id="t">Quadrature FM demodulator principle</title>
+<desc id="d">An IF signal at 10.7 MHz is split between a direct path and a tunable 2.2 microhenry inductor and capacitor resonant branch. These feed a phase detector in the NJM14570. A low-pass output recovers audio.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2e7890"/></marker></defs>
+<rect width="980" height="360" rx="17" fill="#f6fafc"/>
+<g font-family="Arial,Helvetica,sans-serif">
+ <text x="30" y="41" font-size="23" font-weight="700" fill="#25445b">NJM14570 quadrature detection — operating principle</text>
+ <text x="30" y="68" font-size="14" fill="#687e89">A frequency-dependent phase shift is translated into audio-frequency voltage</text>
+ <rect x="32" y="136" width="174" height="88" rx="10" stroke="#a5c4d2" stroke-width="2" fill="#fff"/>
+ <text x="119" y="171" text-anchor="middle" font-size="20" font-weight="700" fill="#315c71">10.7 MHz IF</text>
+ <text x="119" y="195" text-anchor="middle" font-size="14" fill="#687e89">Frequency modulated</text>
+ <path d="M206 180 H251" stroke="#2e7890" stroke-width="3" fill="none"/>
+ <circle cx="251" cy="180" r="6" fill="#2e7890"/>
+ <path d="M251 180 V117 H523 V139" stroke="#2e7890" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+ <path d="M251 180 V270 H346" stroke="#2e7890" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+ <text x="292" y="103" fill="#37788e" font-size="14">Direct IF path</text>
+ <rect x="350" y="227" width="175" height="85" rx="10" fill="#eaf4fa" stroke="#a1c7d8" stroke-width="2"/>
+ <text x="437" y="256" text-anchor="middle" fill="#315c71" font-weight="700" font-size="17">Tuned phase shift</text>
+ <text x="437" y="279" text-anchor="middle" fill="#5f7888" font-size="14">2.2 µH • 82 pF</text>
+ <text x="437" y="299" text-anchor="middle" fill="#5f7888" font-size="13">5–20 pF trimmer</text>
+ <path d="M525 270 H566 V219" stroke="#2e7890" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+ <rect x="527" y="141" width="176" height="78" rx="12" stroke="#86c1b4" stroke-width="2" fill="#e7f5f1"/>
+ <text x="615" y="172" text-anchor="middle" fill="#2b695a" font-weight="700" font-size="17">Phase detector</text>
+ <text x="615" y="196" text-anchor="middle" fill="#587e72" font-size="14">NJM14570 mixer</text>
+ <path d="M703 180 H739" stroke="#2e7890" stroke-width="3" marker-end="url(#ar)"/>
+ <rect x="742" y="141" width="106" height="78" rx="12" stroke="#c8d6df" stroke-width="2" fill="#fff"/>
+ <text x="795" y="171" text-anchor="middle" fill="#315c71" font-weight="700" font-size="17">Output</text>
+ <text x="795" y="194" text-anchor="middle" fill="#637989" font-size="14">Low-pass</text>
+ <path d="M848 180 H876" stroke="#2e7890" stroke-width="3" marker-end="url(#ar)"/>
+ <text x="885" y="173" fill="#315c71" font-weight="700" font-size="18">Audio</text>
+ <text x="885" y="194" fill="#637989" font-size="13">DET OUT</text>
+ <text x="35" y="337" fill="#72838e" font-size="12">Conceptual signal flow; the IC integrates its own IF amplifier and mixer.</text>
+</g>
+</svg>
