@@ -20,7 +20,7 @@
 <rect x="770" y="115" width="160" height="110" rx="10" class="out"/>
 <text class="t h" x="850" y="146" text-anchor="middle">Secondary Stage</text><text class="t s" x="850" y="172" text-anchor="middle">200 V rectifier diode</text><text class="t s" x="850" y="194" text-anchor="middle">70.5 µF nominal C</text>
 <rect x="966" y="115" width="118" height="110" rx="10" class="out"/>
-<text class="t h" x="1025" y="145" text-anchor="middle">DC Output</text><text class="t" x="1025" y="173" text-anchor="middle" font-size="20" font-weight="700">48 V</text><text class="t s" x="1025" y="195" text-anchor="middle">100 W target</text>
+<text class="t h" x="1025" y="145" text-anchor="middle">DC Output</text><text class="t" x="1025" y="173" text-anchor="middle" font-size="20" font-weight="700">48 V</text><text class="t s" x="1025" y="195" text-anchor="middle">50/100 W tested</text>
 <path class="p" d="M221 170 H270"/><path class="p" d="M467 170 H518"/><path class="p" d="M718 170 H770"/><path class="p" d="M930 170 H966"/>
 <path class="dash" d="M744 92 V242"/><text class="t xs" x="744" y="87" text-anchor="middle">Magnetic isolation barrier</text>
 <rect x="36" y="316" width="228" height="118" rx="10" class="sw"/>

@@ -12,10 +12,10 @@
     <title>48V Flyback DC–DC Converter | John Youkhana</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Design and construction of a 100W, 48V flyback DC–DC converter for 30–60V input, featuring custom RM12 ferrite magnetics, power-semiconductor selection, and Arduino-based digital voltage control." />
+    <meta name="description" content="Design, construction and bench testing of a 48V, 100W flyback DC–DC converter operating from 30–60V DC, with a custom ferrite transformer, 47.9–48.4V measured output and 200–600mV ripple." />
     <link rel="stylesheet" href="../assets/css/main.css" />
     <style>
-        /* Scoped project styles; retains the layout conventions from my other Spectral case studies. */
+        /* Scoped project styles, matching the existing HTML5 UP Spectral portfolio. */
         :root { scroll-behavior: smooth; }
         body { margin: 0; }
         .flyback-page { color:#363944; font-family:inherit; }
@@ -41,9 +41,9 @@
         .flyback-page .figure { margin:1.6em auto 2.15em; max-width:1060px; }
         .flyback-page .figure img { width:100%; height:auto; max-height:650px; object-fit:contain; display:block; background:white; border:1px solid #e1e5e9; border-radius:8px; padding:.4em; }
         .flyback-page .figure a { border-bottom:none; }
+        .flyback-page .figure-hardware { max-width:1010px; margin:1.3em auto 2em; }
+        .flyback-page .figure-hardware img { max-height:470px; object-fit:cover; padding:0; }
         .flyback-page .figure figcaption { font-size:.85em; color:#64717c; text-align:center; margin:.72em auto 0; line-height:1.6; }
-        .flyback-page .figure-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15em; margin:.8em 0 2em; }
-        .flyback-page .figure-grid .figure { width:100%; margin:.5em auto; }
         .flyback-page .equation { text-align:center; background:#f7fafc; border-left:3px solid #52829a; margin:1.45em 0; padding:.88em 1em; border-radius:0 6px 6px 0; overflow-x:auto; font-family:Georgia,'Times New Roman',serif; font-size:1.09em; }
         .flyback-page .callout { background:#f5f9fb; border-left:3px solid #4c8199; border-radius:0 6px 6px 0; margin:1.4em 0 1.8em; padding:1em 1.3em; }
         .flyback-page .callout p:last-child { margin-bottom:0; }
@@ -59,13 +59,10 @@
         .flyback-page .flow-step { flex:1 1 145px; min-width:125px; border:1px solid #d7e4ec; background:#f7fafc; border-radius:7px; padding:.9em .75em; text-align:center; }
         .flyback-page .flow-step strong { color:#254f65; display:block; font-size:.94em; }
         .flyback-page .flow-step span { color:#66747f; font-size:.77em; line-height:1.55; display:block; margin-top:.5em; }
-        .flyback-page .placeholder { border:1px dashed #a8bfcf; background:linear-gradient(140deg,#f4f8fa,#fff); border-radius:8px; min-height:185px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5em; text-align:center; box-sizing:border-box; }
-        .flyback-page .placeholder strong { color:#315a71; margin-bottom:.5em; }
-        .flyback-page .placeholder span { font-size:.84em; color:#788993; line-height:1.6; }
         .flyback-page .bottom-nav { display:flex; flex-wrap:wrap; gap:1em; justify-content:space-between; margin:2.25em 0; }
         .flyback-page .status { display:inline-block; background:#eaf1f5; color:#416479; font-size:.8em; padding:.2em .6em; border-radius:4px; margin-left:.3em; }
         @media screen and (max-width:850px) { .flyback-page .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.flyback-page .contents ul{columns:1}.flyback-page .split{grid-template-columns:1fr;gap:.3em} }
-        @media screen and (max-width:620px) { .flyback-page .figure-grid{grid-template-columns:1fr}.flyback-page .metrics{gap:.7em}.flyback-page .metric{padding:.8em}.flyback-page .metric .number{font-size:1.17em} }
+        @media screen and (max-width:620px) { .flyback-page .metrics{gap:.7em}.flyback-page .metric{padding:.8em}.flyback-page .metric .number{font-size:1.17em} }
         /* Allows reasonable standalone review if the site-level stylesheet is unavailable. */
         @supports not (display: grid) { .flyback-page .metric { display:inline-block; width:42%; margin:1%; } }
     </style>
@@ -94,24 +91,28 @@
             <section class="wrapper style5">
                 <div class="inner flyback-page">
                     <p class="eyebrow">ECE 469 · Fall 2026 · University of Illinois Urbana-Champaign</p>
-                    <h3 style="margin-top:.4em;">Designing a 100W converter around a custom ferrite transformer</h3>
-                    <p class="lead">I worked on the design and hardware implementation of a flyback DC–DC converter intended to deliver a nominal <strong>48V output at up to 100W</strong> from a variable <strong>30–60V DC input</strong>. The project required selecting and winding transformer magnetics, sizing high-voltage switching components, managing output ripple, and developing a practical PWM control approach.</p>
+                    <h3 style="margin-top:.4em;">Building and characterizing a 100W flyback power converter</h3>
+                    <p class="lead">I worked with a project partner to design, assemble, and test a single-switch flyback DC–DC converter for a <strong>30–60V DC input</strong> and <strong>48V, 100W nominal output</strong>. Across the four tested input/load operating points, the output measured <strong>47.9–48.4V</strong>, with approximately <strong>200–600mV of output ripple</strong>. The project combined custom-wound magnetics, MOSFET and diode selection, LTspice modeling, 100kHz switching, and development of an Arduino-based voltage-feedback controller.</p>
                     <p>Unlike a conventional buck converter, a flyback transfers energy through a magnetically coupled inductor. The primary-side MOSFET stores energy in the transformer's magnetizing inductance, and the secondary-side rectifier delivers that energy to the output when the MOSFET turns off. This made transformer polarity, peak current, semiconductor voltage stress, and switching waveforms central design considerations.</p>
                     <p class="intro-notes"><span>Flyback topology</span><span>LTspice</span><span>RM12 ferrite magnetics</span><span>Arduino PWM / PI code</span><span>Design-build-test project</span></p>
+                    <figure class="figure figure-hardware">
+                        <img src="../images/projects/flyback/flyback-bench.jpg" alt="Completed flyback converter bench setup with Arduino Uno, red and blue interface boards, power wiring, load resistors and cooling fans" loading="eager" />
+                        <figcaption>Completed ECE 469 flyback converter test setup. The external power stage, gate-drive boards, Arduino, and load apparatus were assembled for controlled bench tests.</figcaption>
+                    </figure>
                     <div class="project-links">
                         <a class="button primary small" href="#architecture">Explore Circuit Design</a>
                         <a class="button small" href="#control">Digital Control</a>
-                        <a class="button small" href="#gallery">Project Images</a>
+                        <a class="button small" href="#simulation">Bench Results</a>
                         <a class="button small" href="../projects.html">All Projects</a>
                     </div>
 
                     <div class="metrics" aria-label="Converter design specifications">
                         <div class="metric"><div class="number">30–60V</div><div class="caption">INPUT VOLTAGE<br />DC operating range</div></div>
-                        <div class="metric"><div class="number">48V</div><div class="caption">OUTPUT TARGET<br />Voltage regulation objective</div></div>
-                        <div class="metric"><div class="number">100W</div><div class="caption">RATED POWER TARGET<br />Approximately 2.08A output</div></div>
-                        <div class="metric"><div class="number">100kHz</div><div class="caption">SWITCHING FREQUENCY<br />PWM-driven power stage</div></div>
+                        <div class="metric"><div class="number">47.9–48.4V</div><div class="caption">MEASURED OUTPUT<br />Across four operating points</div></div>
+                        <div class="metric"><div class="number">100W</div><div class="caption">HIGHEST TESTED LOAD<br />50W and 100W operating points</div></div>
+                        <div class="metric"><div class="number">200–600mV</div><div class="caption">MEASURED RIPPLE<br />Reported output ripple range</div></div>
                     </div>
-                    <div class="callout"><p><strong>Project scope.</strong> The values above are the design specifications, not a substitute for measured regulation, ripple, or efficiency data. The completed page can be updated with verified oscilloscope captures and power-meter results from the finished hardware.</p></div>
+                    <div class="callout"><p><strong>Measured performance.</strong> The hardware maintained 47.9–48.4V across 30V and 60V inputs at both 50W and 100W load conditions, within approximately −0.21% to +0.83% of the 48V target. Output ripple was reported as 0.2–0.6V (approximately 0.42–1.25% of nominal output voltage). <strong>Efficiency was not measured</strong>, so no numerical efficiency is claimed.</p></div>
 
                     <nav class="contents" aria-label="On this page">
                         <strong>Explore the design</strong>
@@ -123,7 +124,6 @@
                             <li><a href="#control">5. PWM and digital voltage control</a></li>
                             <li><a href="#simulation">6. Simulation and hardware validation</a></li>
                             <li><a href="#tradeoffs">7. Design tradeoffs and lessons</a></li>
-                            <li><a href="#gallery">8. Gallery and documentation</a></li>
                         </ul>
                     </nav>
 
@@ -144,9 +144,10 @@
                         <thead><tr><th>Design parameter</th><th>Value or objective</th><th>Reasoning</th></tr></thead>
                         <tbody>
                             <tr><td>Input voltage</td><td>30–60V DC</td><td>Wide input range requires duty adjustment</td></tr>
-                            <tr><td>Output voltage</td><td>48V nominal</td><td>Specified converter output</td></tr>
-                            <tr><td>Rated power</td><td>100W target</td><td>Approximately 23.0Ω equivalent load at 48V</td></tr>
+                            <tr><td>Output voltage</td><td>48V nominal; measured 47.9–48.4V</td><td>Steady-state range over four tested points</td></tr>
+                            <tr><td>Load operating points</td><td>50W and 100W nominal</td><td>Approximately 46.1Ω and 23.0Ω loads at 48V</td></tr>
                             <tr><td>Switching frequency</td><td>100kHz</td><td>Selected power-stage and magnetic design frequency</td></tr>
+                            <tr><td>Output ripple</td><td>Reported 0.2–0.6V</td><td>Range measured during bench tests</td></tr>
                             <tr><td>Transformer</td><td>RM12, N87 ferrite, 1:1 ratio</td><td>Magnetic coupling and energy storage</td></tr>
                             <tr><td>Magnetizing inductance</td><td>Approximately 90–93µH</td><td>Measured winding value during prototyping</td></tr>
                             <tr><td>Intended operating mode</td><td>CCM at the rated design condition</td><td>Load changes may produce DCM at light current</td></tr>
@@ -154,7 +155,7 @@
                     </table></div>
                     <p>For an ideal continuous-conduction flyback, the DC conversion ratio is</p>
                     <div class="equation">V<sub>OUT</sub> / V<sub>IN</sub> = (N<sub>s</sub>/N<sub>p</sub>) D / (1 − D)</div>
-                    <p>With equal turns, the ideal duty cycle required for 48V is approximately <strong>61.5% at 30V input</strong> and <strong>44.4% at 60V input</strong>. These estimates helped establish the intended PWM range. Actual duty must also compensate for winding resistance, diode drop, and switching losses.</p>
+                    <p>With equal turns, the ideal CCM duty ratio for 48V is approximately <strong>61.5% at 30V</strong> and <strong>44.4% at 60V</strong>. In our physical tests, the duty ratios needed to reach nominal output were higher: <strong>67% and 70%</strong> at 30V for 50W and 100W loads, and <strong>48% and 50%</strong> at 60V. These discrepancies reflect non-ideal converter behavior and potentially operating-mode and timing effects; they do not by themselves quantify power dissipation or efficiency.</p>
 
                     <h3 id="magnetics">2. Transformer Design and Magnetizing Inductance</h3>
                     <p>Transformer construction was one of the most important hands-on portions of the project. We selected an <strong>RM12 ferrite core using N87 material</strong> and ultimately adopted a <strong>1:1 primary-to-secondary turns ratio</strong>. The custom windings were checked with an RLC meter; during development, their measured magnetizing inductance was approximately <strong>90–93µH per winding</strong>.</p>
@@ -187,7 +188,7 @@
                     <div class="equation">C<sub>OUT,nominal</sub> = 15 × 4.7µF = 70.5µF</div>
                     <p>A first-order approximation of the capacitive ripple during the MOSFET ON interval is</p>
                     <div class="equation">ΔV<sub>OUT</sub> ≈ I<sub>OUT</sub> D / (f<sub>sw</sub> C<sub>OUT</sub>)</div>
-                    <p>The equation is useful for estimating the minimum capacitance, but it ignores ESR, current waveform details, and the reduction of effective capacitance under DC bias. Hardware oscilloscope measurements are necessary to determine the actual ripple.</p>
+                    <p>The equation is useful for estimating the minimum capacitance, but it ignores ESR, current waveform details, and the reduction of effective capacitance under DC bias. Our completed hardware exhibited a reported <strong>0.2–0.6V output-ripple range</strong> over the tested conditions. Relative to 48V nominal, this is approximately <strong>0.42–1.25%</strong>. The reported range reflects actual bench observations rather than only the ideal capacitor equation; individual condition-specific ripple values were not recorded in this summary.</p>
 
                     <h3 id="control">5. Digital PWM Generation and Voltage Regulation</h3>
                     <p>Alongside the flyback power stage, I developed an <strong>Arduino Uno digital voltage-control implementation</strong> building on the PWM and current-feedback experiments from ECE 469. The Arduino generates 100kHz PWM using the ATmega328P's Timer1 hardware on pin D9. The feedback algorithm measures output voltage through an external divider and updates the PWM duty command at 500Hz.</p>
@@ -196,22 +197,29 @@
                     <div class="equation">D[k] = clamp{D<sub>bias</sub> + K<sub>p</sub>e[k] + I[k]}<br />I[k] = I[k−1] + K<sub>i</sub>T<sub>s</sub>e[k]</div>
                     <p>The integral term reduces steady-state voltage error, while duty limits and a startup ramp help constrain the command. The code was designed to support manual open-loop testing followed by a transition to closed-loop regulation. Because a CCM flyback has a right-half-plane zero in its duty-to-output transfer function, aggressive voltage-loop gains can worsen stability; the initial PI coefficients should be treated as tuning parameters, not universally validated values.</p>
                     <div class="callout warning"><p><strong>Electrical isolation limitation.</strong> The transformer isolates the primary and secondary <em>power paths</em>. However, directly connecting the secondary-side feedback divider's return to the primary-referenced Arduino ground bridges that isolation boundary. This setup should not be described as providing complete end-to-end galvanic isolation while using that direct feedback connection. An isolated amplifier, optocoupler, or other isolated feedback channel would be required to retain it.</p></div>
-                    <p class="fineprint">The Arduino control code represents the developed control architecture. Closed-loop regulation performance should only be presented as verified after corresponding bench tests, and firmware-only protection is not a substitute for hardware overcurrent and overvoltage shutdown.</p>
+                    <p class="fineprint">The Arduino code documents the developed digital feedback architecture. The recorded voltage range is a steady-state result across the operating points and is not proof of a measured closed-loop transient response. Firmware-only protection is not a substitute for hardware overcurrent and overvoltage shutdown.</p>
 
-                    <h3 id="simulation">6. LTspice Simulation and Hardware Validation</h3>
-                    <p>LTspice was used during development to investigate switching states, transformer polarity, duty-cycle selection, diode conduction, and predicted output response. Early simulations were especially useful for finding winding-polarity and connection errors before applying power to a physical circuit.</p>
-                    <p>After the transformer and main components were selected, the project moved into bench-oriented checks: confirming inductance using an RLC meter, inspecting PWM and gate-drive timing, and evaluating the converter under controlled input and load conditions. A useful final validation summary should distinguish simulations from measured hardware behavior.</p>
+                    <h3 id="simulation">6. LTspice Simulation and Measured Hardware Results</h3>
+                    <p>LTspice was used to analyze the transformer polarity, switching states, MOSFET and rectifier behavior, and expected duty cycle before assembling the prototype. We then characterized the physical converter under <strong>30V and 60V input</strong> conditions, each tested at <strong>50W and 100W nominal loads</strong>.</p>
+                    <p>The output stayed in the <strong>47.9–48.4V range</strong> throughout the tested points. The measured duty ratios increased with load at each input voltage, consistent with the need for additional effective switch on-time as the real power stage is loaded.</p>
                     <div class="table-wrap"><table>
-                        <thead><tr><th>Test condition</th><th>Quantity to document</th><th>Measured result</th></tr></thead>
+                        <thead><tr><th>Input</th><th>Nominal load</th><th>Ideal CCM duty*</th><th>Measured duty</th><th>Measured output voltage</th></tr></thead>
                         <tbody>
-                            <tr><td>30V input, nominal load</td><td>V<sub>OUT</sub>, duty ratio, input/output power</td><td><em>Add bench data</em></td></tr>
-                            <tr><td>60V input, nominal load</td><td>V<sub>OUT</sub>, duty ratio, peak MOSFET voltage</td><td><em>Add bench data</em></td></tr>
-                            <tr><td>Rated-power load</td><td>Efficiency and temperature rise</td><td><em>Add bench data</em></td></tr>
-                            <tr><td>Output ripple</td><td>Peak-to-peak V<sub>OUT</sub> at 100kHz</td><td><em>Add scope measurement</em></td></tr>
-                            <tr><td>Input or load step</td><td>Recovery and steady-state error, if closed loop</td><td><em>Add if tested</em></td></tr>
+                            <tr><td>30V</td><td>50W</td><td>61.5%</td><td><strong>67%</strong></td><td rowspan="4">47.9–48.4V across all four points<br /><small>Individual voltage readings not reported separately.</small></td></tr>
+                            <tr><td>30V</td><td>100W</td><td>61.5%</td><td><strong>70%</strong></td></tr>
+                            <tr><td>60V</td><td>50W</td><td>44.4%</td><td><strong>48%</strong></td></tr>
+                            <tr><td>60V</td><td>100W</td><td>44.4%</td><td><strong>50%</strong></td></tr>
                         </tbody>
                     </table></div>
-                    <div class="callout"><p><strong>Reporting approach.</strong> Include actual measured numbers only where the oscilloscope, multimeter, or power meter supports them. The design requirement of 48V at 100W is not itself evidence that every tested operating condition met the specification.</p></div>
+                    <p class="fineprint">*Ideal duty assumes a 1:1 transformer, 48V output, continuous conduction, and zero component voltage drops. The measured values are the operating duties reported from the physical converter; the range of output voltages is not assigned to individual points without those readings.</p>
+                    <div class="split">
+                        <div class="callout"><p><strong>Output regulation.</strong> Relative to a 48V target, the observed steady-state range corresponds to about <strong>−0.21% to +0.83%</strong> deviation. This describes the measured values at the tested points; it is not a transient-recovery or control-bandwidth measurement.</p></div>
+                        <div class="callout"><p><strong>Output ripple.</strong> Reported ripple ranged from <strong>200mV to 600mV</strong>, equivalent to about <strong>0.42–1.25%</strong> of the nominal 48V output. A per-operating-point breakdown and scope waveforms have not been included.</p></div>
+                    </div>
+                    <h4>What the measured duty ratios reveal about losses</h4>
+                    <p>At 30V input, 67–70% duty was needed instead of the ideal 61.5%; at 60V, 48–50% was needed instead of 44.4%. The extra on-time is consistent with non-ideal conduction drops, winding resistance, gate-drive timing, rectification loss, and other practical deviations from the ideal CCM conversion relationship. However, these duty differences <strong>cannot be converted directly into an efficiency percentage</strong>: they do not uniquely determine how much input power was dissipated.</p>
+                    <div class="equation">η = P<sub>OUT</sub> / P<sub>IN</sub> × 100% = (V<sub>OUT</sub>I<sub>OUT</sub>) / (V<sub>IN</sub>I<sub>IN</sub>) × 100%</div>
+                    <p><strong>Efficiency: not yet measured.</strong> A valid efficiency figure requires input voltage/current and output voltage/current measured under the <em>same</em> steady-state operating condition. The 50W and 100W load labels and PWM duty alone are insufficient to compute it.</p>
 
                     <h3 id="tradeoffs">7. Engineering Tradeoffs and Lessons Learned</h3>
                     <div class="split">
@@ -222,16 +230,8 @@
                     </div>
                     <p>The central takeaway was that a flyback converter cannot be designed one component at a time. Transformer inductance and turns ratio affect the semiconductor stresses; switch timing affects core current and diode conduction; and the output filter and feedback loop jointly determine voltage ripple and regulation.</p>
 
-                    <h3 id="gallery">8. Project Gallery and Documentation</h3>
-                    <p>This section is ready for photographs, LTspice screenshots, and oscilloscope captures from the completed project. Replace the placeholders with your own figures and captions before publishing.</p>
-                    <div class="figure-grid">
-                        <figure class="figure"><div class="placeholder"><strong>Transformer Assembly</strong><span>Suggested: close-up of the RM12 winding/core<br />Filename: transformer.jpg</span></div><figcaption>Custom-wound RM12 ferrite transformer and winding connections.</figcaption></figure>
-                        <figure class="figure"><div class="placeholder"><strong>Converter Hardware</strong><span>Suggested: full bench setup and power stage<br />Filename: hardware.jpg</span></div><figcaption>Physical flyback converter, gate-drive interface, and load.</figcaption></figure>
-                        <figure class="figure"><div class="placeholder"><strong>LTspice Circuit / Waveforms</strong><span>Suggested: 30–60V simulation case<br />Filename: ltspice.png</span></div><figcaption>Simulation of primary switching, secondary rectification, and output voltage.</figcaption></figure>
-                        <figure class="figure"><div class="placeholder"><strong>Oscilloscope Capture</strong><span>Suggested: PWM, V<sub>DS</sub>, and V<sub>OUT</sub><br />Filename: waveforms.png</span></div><figcaption>Bench waveforms for a documented input voltage and load condition.</figcaption></figure>
-                    </div>
-                    <div class="callout"><p><strong>What this project demonstrates.</strong> Power-stage design, custom magnetic components, device voltage/current-stress analysis, simulation-driven debugging, hardware assembly, and an Arduino-based feedback-control approach. Together, these skills connect circuit theory with practical power-conversion engineering.</p></div>
-                    <p class="fineprint">Collaborative ECE 469 final project with Shane Morrison. Component values reflect the design discussed during development; replace any design assumptions with final verified hardware values where your prototype differed.</p>
+                    <div class="callout"><p><strong>What this project demonstrates.</strong> Practical power-stage design and assembly, custom RM12 ferrite magnetics, MOSFET and diode voltage-stress evaluation, LTspice troubleshooting, digital PWM control, and measured output behavior across line and load conditions.</p></div>
+                    <p class="fineprint">Collaborative ECE 469 final project with Shane Morrison. Operating-point duty ratios, output-voltage range, and ripple are the measurements reported for the finished prototype. Efficiency remains unmeasured. The control-loop architecture is described separately from the steady-state measurements because the exact operating mode used to obtain each data point has not been individually documented.</p>
                     <div class="bottom-nav"><a href="../projects.html">&larr; Back to Projects</a><a href="#main">Back to top &uarr;</a></div>
                 </div>
             </section>
