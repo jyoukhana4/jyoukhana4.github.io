@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arduino PI Firmware | Flyback Converter</title>
+<style>body{margin:0;background:#eef3f6;color:#273745;font:16px/1.6 system-ui,-apple-system,sans-serif}header{background:#18394d;color:white;padding:2.5rem max(1rem,calc((100vw - 1100px)/2))}header h1{margin:0;font-size:clamp(1.4rem,3vw,2.1rem)}header p{opacity:.85;max-width:780px}.wrap{max-width:1100px;margin:0 auto;padding:1.2rem}a.button{display:inline-block;background:#255f7d;color:white;text-decoration:none;border-radius:6px;padding:.65em .95em;margin:.45rem .4rem .45rem 0}a.button.secondary{background:white;color:#255f7d;border:1px solid #b8ccd8}.codebox{overflow:auto;background:#14202b;border:1px solid #314456;color:#dceaf1;border-radius:8px;margin:1rem 0 2rem;padding:1.2em;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre}small{color:#607584}</style></head><body><header><h1>Arduino Uno — 48 V Flyback PI Controller</h1><p>Firmware used for 100 kHz Timer1 PWM, voltage sensing on A0, PI duty-cycle feedback, and diagnostic serial output.</p></header><main class="wrap"><nav><a class="button" href="ECE469_Flyback_48V_PWM_PI_Vhigh_Fixed.ino" download>Download .ino source</a><a class="button secondary" href="../../../Project/flyback.html#resources">Back to project</a></nav><p><small>Source reproduced directly from the supplied Arduino sketch. Review hardware limits and safety comments in the original source before running.</small></p><pre class="codebox"><code>/*
+  ECE 469 FLYBACK - Arduino Uno R3, 100 kHz PWM and 48 V voltage PI
+  Revision: Vhigh sensing connection restored; simplified start/commands.
+
+  SIGNAL CONNECTIONS:
+    Arduino D9   -&gt; Blue board Ext. PWM
+    Arduino GND  -&gt; Blue board GND
+    Arduino A0   &lt;- PROTECTED, scaled output-voltage sense signal
+                     (e.g. correctly modified red-board Vhigh_sns path)
+    Blue JP1 pos2 -&gt; qH=GND; JP2 pos3 -&gt; qL=q1; JP3 pos1 -&gt; external PWM
+    Red J7 pos1 -&gt; internal 12 V gate-driver supply
+
+  For Vhigh sensing to work, the sensed Vhigh node must actually be wired
+  to the flyback&#x27;s +48V output. DO NOT connect unscaled 48V to Arduino A0.
+  The original red-board voltage-divider ratio was intended for &lt;=25V;
+  verify its modified 500k pot divider is safe at the MAXIMUM output.
+  The red board Vhigh terminal has other circuit connections: confirm with
+  your TA that using it for this sense point does not affect the power path.
+
+  A0 reads RELATIVE TO Arduino GND. An intentional connection to an
+  isolated secondary return defeats galvanic isolation. Confirm the
+  measurement-ground, USB, and oscilloscope arrangement with your TA.
+  Require hardware current limit and overvoltage protection; Arduino
+  software faults alone cannot prevent MOSFET or transformer damage.
+  NEVER use the original 100V red-board MOSFET in the 30-60V flyback.
+
+  USAGE (Serial Monitor at 115200 baud):
+    m  measure/print input voltage (does not turn PWM on)
+    c  enable 48V closed-loop PI, with controlled soft-start
+    x  switch PWM OFF
+    r  reset latched fault; PWM stays OFF
+    t  fixed 50% PWM for OSCILLOSCOPE BENCH TEST ONLY with flyback
+       HIGH-POWER INPUT PHYSICALLY DISCONNECTED
+    +  increase fixed test duty by 1%; - decrease by 1%
+    ?  print help
+
+  On every Uno reset PWM is OFF. No TimerOne library is needed.
+  16MHz/(1*(159+1)) = 100kHz PWM, 160 discrete duty steps.
+*/
+#include &lt;Arduino.h&gt;
+
+const uint8_t PWM_PIN = 9;       // OC1A on Uno
+const uint8_t ADC_PIN = A0;      // protected voltage sense
+const uint8_t DEBUG_PIN = 7;    // optional scope control-loop pulse
+const uint16_t PWM_TOP = 159;
+const uint32_t CONTROL_PERIOD_US = 2000UL; // 500 Hz
+const float DT = 0.002f;
+
+// IMPORTANT: Measure the *actual* modified red-board divider ratio.
+// Nominal 500k potentiometer: 478.2k upper section, 21.8k lower section.
+const float R_UPPER_OHMS = 478200.0f;
+const float R_LOWER_OHMS = 21800.0f;
+const float ADC_REF_VOLTS = 5.00f; // measure Uno 5V to improve accuracy
+const float VOUT_CAL = 1.0180f;
+const float SENSE_GAIN = (R_UPPER_OHMS + R_LOWER_OHMS) / R_LOWER_OHMS * VOUT_CAL;
+const float V_SET = 48.0f;
+
+// Conservative UNVALIDATED starter gains: CCM flyback has a RHP zero.
+const float KP = 0.0015f;     // duty fraction per V (proportional change)
+const float KI = 0.0050f;     // duty fraction per (V * second)
+const float FILTER_ALPHA = 0.12f;
+
+const float DUTY_MIN = 0.10f;
+const float DUTY_MAX = 0.68f;  // validate transformer/switch limits first
+const float DUTY_START = 0.10f;
+const float TEST_DUTY = 0.50f; // BENCH ONLY, high-power input disconnected
+const float SLEW_UP_PER_S = 0.25f;
+const float SLEW_DOWN_PER_S = 1.00f;
+
+// Secondary SOFTWARE faults -- NOT replacements for hardware protection.
+const float RAW_OVP = 53.0f;
+const float FILT_OVP = 51.5f;
+const float MISSING_SENSE_DUTY = 0.45f;
+const float MISSING_SENSE_VOUT = 1.0f;
+const uint32_t MISSING_SENSE_DELAY_MS = 650UL;
+
+enum RunMode { OFF_MODE, TEST_MODE, PI_MODE, FAULT_MODE };
+RunMode mode = OFF_MODE;
+
+float adcCounts = 0.0f;
+float adcVolts = 0.0f;
+float vRaw = 0.0f;
+float vFilt = 0.0f;
+float dutyCmd = 0.0f;   // floating point -- DO NOT round each update
+float dutyActual = 0.0f;
+float testDuty = TEST_DUTY;
+float lastError = 0.0f;
+uint32_t missingSenseStartMs = 0;
+uint32_t nextControlUs = 0;
+uint32_t lastPrintMs = 0;
+
+float clampF(float x, float low, float high) {
+  if (x &lt; low) return low;
+  if (x &gt; high) return high;
+  return x;
+}
+
+void pwmOff() {
+  TCCR1A &amp;= (uint8_t)~(_BV(COM1A1) | _BV(COM1A0));
+  digitalWrite(PWM_PIN, LOW);
+  dutyActual = 0.0f;
+}
+
+void pwmSet(float requested) {
+  requested = clampF(requested, DUTY_MIN, DUTY_MAX);
+  uint16_t ticks = (uint16_t)(requested * (PWM_TOP + 1.0f) + 0.5f);
+  ticks = (uint16_t)clampF((float)ticks, 1.0f, (float)PWM_TOP);
+  OCR1A = ticks - 1U;
+  TCCR1A = (uint8_t)((TCCR1A &amp; (uint8_t)~_BV(COM1A0)) | _BV(COM1A1));
+  dutyActual = (float)ticks / (PWM_TOP + 1.0f);
+}
+
+void stopOutput(RunMode newMode) {
+  pwmOff();
+  dutyCmd = 0.0f;
+  lastError = 0.0f;
+  missingSenseStartMs = 0;
+  mode = newMode;
+}
+
+void enterFault(const __FlashStringHelper* msg) {
+  stopOutput(FAULT_MODE);
+  Serial.print(F(&quot;FAULT: &quot;));
+  Serial.println(msg);
+}
+
+void readVoltage() {
+  // Pot divider source impedance may be ~21k. A properly rated 10nF
+  // ADC-side filter helps; do NOT use a capacitor instead of HV protection.
+  (void)analogRead(ADC_PIN);       // discard sample
+  uint16_t total = 0;
+  for (uint8_t i = 0; i &lt; 8; ++i) total += (uint16_t)analogRead(ADC_PIN);
+  adcCounts = (float)total / 8.0f;
+  adcVolts = adcCounts * ADC_REF_VOLTS / 1023.0f;
+  vRaw = adcVolts * SENSE_GAIN;
+}
+
+void printStatus() {
+  Serial.print(F(&quot;ADC=&quot;)); Serial.print(adcCounts, 1);
+  Serial.print(F(&quot; A0=&quot;)); Serial.print(adcVolts, 3);
+  Serial.print(F(&quot; Vraw=&quot;)); Serial.print(vRaw, 2);
+  Serial.print(F(&quot; Vfilt=&quot;)); Serial.print(vFilt, 2);
+  Serial.print(F(&quot; Dcmd=&quot;)); Serial.print(dutyCmd * 100.0f, 2);
+  Serial.print(F(&quot;% Dactual=&quot;)); Serial.print(dutyActual * 100.0f, 2);
+  Serial.print(F(&quot;% mode=&quot;));
+  if (mode == OFF_MODE) Serial.println(F(&quot;OFF&quot;));
+  else if (mode == TEST_MODE) Serial.println(F(&quot;TEST&quot;));
+  else if (mode == PI_MODE) Serial.println(F(&quot;PI&quot;));
+  else Serial.println(F(&quot;FAULT&quot;));
+}
+
+void startPI() {
+  if (mode != OFF_MODE) {
+    Serial.println(F(&quot;Send x to stop TEST; or r to reset FAULT first.&quot;));
+    return;
+  }
+  readVoltage();
+  if (vRaw &gt;= FILT_OVP || adcCounts &gt;= 1000.0f) {
+    Serial.println(F(&quot;PI BLOCKED: overvoltage/saturated ADC.&quot;));
+    return;
+  }
+  vFilt = vRaw;
+  lastError = V_SET - vFilt; // avoid initial proportional kick
+  missingSenseStartMs = 0;
+  dutyCmd = DUTY_START;
+  pwmSet(dutyCmd);
+  mode = PI_MODE;
+  Serial.println(F(&quot;PI ENABLED: 100kHz on D9, soft-start from 10%.&quot;));
+}
+
+void commands() {
+  while (Serial.available() &gt; 0) {
+    char ch = (char)Serial.read();
+    if (ch == &#x27;\n&#x27; || ch == &#x27;\r&#x27; || ch == &#x27; &#x27;) continue;
+    if (ch == &#x27;?&#x27;) {
+      Serial.println(F(&quot;m=measure c=PI soft-start x=OFF r=reset fault&quot;));
+      Serial.println(F(&quot;t=50% TEST ONLY with flyback input disconnected; +/- = test duty&quot;));
+    } else if (ch == &#x27;x&#x27; || ch == &#x27;X&#x27;) {
+      stopOutput(OFF_MODE);
+      Serial.println(F(&quot;PWM OFF&quot;));
+    } else if (ch == &#x27;r&#x27; || ch == &#x27;R&#x27;) {
+      stopOutput(OFF_MODE);
+      Serial.println(F(&quot;RESET; PWM OFF&quot;));
+    } else if (ch == &#x27;m&#x27; || ch == &#x27;M&#x27;) {
+      readVoltage();
+      vFilt = vRaw;
+      printStatus();
+    } else if (mode == FAULT_MODE) {
+      Serial.println(F(&quot;FAULT LATCHED: send r to reset&quot;));
+    } else if (ch == &#x27;c&#x27; || ch == &#x27;C&#x27;) {
+      startPI();
+    } else if (ch == &#x27;t&#x27; || ch == &#x27;T&#x27;) {
+      if (mode != OFF_MODE) {
+        Serial.println(F(&quot;Send x before TEST&quot;));
+      } else {
+        testDuty = TEST_DUTY;
+        dutyCmd = testDuty;
+        pwmSet(testDuty);
+        mode = TEST_MODE;
+        Serial.println(F(&quot;TEST: D9 100kHz 50%; FLYBACK POWER INPUT MUST BE OFF&quot;));
+      }
+    } else if (mode == TEST_MODE &amp;&amp; (ch == &#x27;+&#x27; || ch == &#x27;-&#x27;)) {
+      testDuty = clampF(testDuty + (ch == &#x27;+&#x27; ? 0.01f : -0.01f),
+                        DUTY_MIN, DUTY_MAX);
+      dutyCmd = testDuty;
+      pwmSet(testDuty);
+    }
+  }
+}
+
+void controlStep() {
+  digitalWrite(DEBUG_PIN, HIGH);
+  readVoltage();
+  vFilt += FILTER_ALPHA * (vRaw - vFilt);
+  if (mode == PI_MODE) {
+    if (vRaw &gt;= RAW_OVP || vFilt &gt;= FILT_OVP || adcCounts &gt;= 1000.0f) {
+      enterFault(F(&quot;OUTPUT OVERVOLTAGE OR ADC SATURATION&quot;));
+    } else {
+      const float error = V_SET - vFilt;
+      // Incremental PI with an UNROUNDED duty accumulator. Limits prevent
+      // integral windup against both PWM quantization and duty bounds.
+      float change = KP * (error - lastError) + KI * DT * error;
+      lastError = error;
+      change = clampF(change, -SLEW_DOWN_PER_S * DT,
+                      SLEW_UP_PER_S * DT);
+      dutyCmd = clampF(dutyCmd + change, DUTY_MIN, DUTY_MAX);
+      pwmSet(dutyCmd);
+      // Detect disconnected Vhigh/sense path (previous lab wiring issue).
+      if (dutyCmd &gt;= MISSING_SENSE_DUTY &amp;&amp; vFilt &lt; MISSING_SENSE_VOUT) {
+        if (missingSenseStartMs == 0) missingSenseStartMs = millis();
+        else if (millis() - missingSenseStartMs &gt; MISSING_SENSE_DELAY_MS)
+          enterFault(F(&quot;NO VHIGH FEEDBACK BY 45% DUTY - CHECK WIRING&quot;));
+      } else {
+        missingSenseStartMs = 0;
+      }
+    }
+  }
+  digitalWrite(DEBUG_PIN, LOW);
+}
+
+void setup() {
+  pinMode(PWM_PIN, OUTPUT);
+  digitalWrite(PWM_PIN, LOW);
+  pinMode(ADC_PIN, INPUT);
+  pinMode(DEBUG_PIN, OUTPUT);
+  digitalWrite(DEBUG_PIN, LOW);
+  analogReference(DEFAULT);
+  Serial.begin(115200);
+
+  TCCR1A = 0;
+  TCCR1B = 0;
+  TIMSK1 = 0;                 // no Timer1 ISR needed
+  TCNT1 = 0;
+  ICR1 = PWM_TOP;
+  OCR1A = 0;
+  TCCR1A = _BV(WGM11);         // Timer1 Fast PWM, mode 14
+  TCCR1B = _BV(WGM13) | _BV(WGM12) | _BV(CS10); // prescaler 1
+  pwmOff();                   // default OFF until serial command
+
+  readVoltage();
+  vFilt = vRaw;
+  nextControlUs = micros() + CONTROL_PERIOD_US;
+  Serial.println(F(&quot;ECE469 48V FLYBACK CONTROLLER. PWM OFF.&quot;));
+  Serial.println(F(&quot;Connect Vhigh to the output SENSE node and verify A0 first.&quot;));
+  Serial.println(F(&quot;m=measure c=PI soft-start x=OFF t=BENCH PWM only ?=help&quot;));
+}
+
+void loop() {
+  commands();
+  uint32_t now = micros();
+  if ((int32_t)(now - nextControlUs) &gt;= 0) {
+    nextControlUs = now + CONTROL_PERIOD_US;
+    controlStep();
+  }
+  if (millis() - lastPrintMs &gt;= 250UL) {
+    lastPrintMs = millis();
+    printStatus();
+  }
+}
+</code></pre></main></body></html>
