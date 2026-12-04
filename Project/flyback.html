@@ -200,56 +200,20 @@
                     <p>Using the measured inductance rather than an assumed ideal value allowed us to revisit ripple current, peak MOSFET current, and the possibility of core saturation. The magnetic design also required checking winding polarity: an incorrect dot orientation prevents the expected charge/discharge sequence and can make the simulated circuit behave incorrectly.</p>
                     <div class="callout"><p><strong>Magnetic design lesson.</strong> The effective inductance, core air gap, and winding arrangement must be evaluated together. A transformer with a suitable turns ratio can still be unsuitable if its magnetizing inductance produces excessive peak current or its core saturates under load.</p></div>
                     
-                    
-
-                    <p>
-                    Our initial transformer design used a target magnetizing
-                    inductance of <strong>100&micro;H</strong>, resulting
-                    in a calculated peak primary current of approximately
-                    <strong>6.34 A</strong> at full load. To evaluate
-                    the risk of core saturation, we used the N87
-                    datasheet saturation flux density of 0.39 T at
-                    100&deg;C and the RM12 core's magnetic properties.
-                    For the gapped core, saturation current can be
-                    estimated using its effective permeability:
-                    </p>
-
+                    <p>Our initial transformer design used a target magnetizing inductance of <strong>100&micro;H</strong>, resulting in a calculated peak primary current of approximately <strong>6.34 A</strong> at full load. To evaluate the risk of core saturation, we used the N87 datasheet saturation flux density of 0.39 T at 100&deg;C and the RM12 core's magnetic properties. For the gapped core, saturation current can be estimated using its effective permeability:</p>
                     <div class="equation">
                     I<sub>sat</sub> &asymp;
                     B<sub>sat</sub>l<sub>e</sub> /
                     (&mu;<sub>0</sub>&mu;<sub>e</sub>N<sub>p</sub>)
                     </div>
-
-                    <p>
-                    Using the measured magnetizing inductance of
-                    <strong>91&micro;H</strong>, the effective relative
-                    permeability was approximately 110.4.
-                    Substituting this value into the saturation-current
-                    equation:
-                    </p>
-
+                    <p>Using the measured magnetizing inductance of <strong>91&micro;H</strong>, the effective relative permeability was approximately 110.4. Substituting this value into the saturation-current equation:</p>
                     <div class="equation">
                     I<sub>sat</sub> &asymp;
                     (0.39 &times; 0.057) /
                     (4&pi; &times; 10<sup>-7</sup> &times; 110.4 &times; 16)
                     &asymp; 10.0 A
                     </div>
-
-                    <p>
-                    The measured inductance was slightly below our
-                    original 100&micro;H target, increasing the
-                    theoretical peak primary current from
-                    <strong>6.34 A</strong> to approximately
-                    <strong>6.43 A</strong> under the original design
-                    assumptions. This remained below the estimated
-                    saturation-current limit of <strong>10.0 A</strong>
-                    and above the minimum inductance required for CCM.
-                    The results indicated sufficient nominal saturation
-                    margin for the intended operating conditions.
-                    </p>
-
-                    
-
+                    <p>The measured inductance was slightly below our original 100&micro;H target, increasing the theoretical peak primary current from <strong>6.34 A</strong> to approximately <strong>6.43 A</strong> under the original design assumptions. This remained below the estimated saturation-current limit of <strong>10.0 A</strong> and above the minimum inductance required for CCM. The results indicated sufficient nominal saturation margin for the intended operating conditions. </p>
 
 
                     <h3 id="switching">3. Switching MOSFET, Rectifier, and Voltage Stress</h3>
@@ -309,7 +273,8 @@
                     <p>The central takeaway was that a flyback converter cannot be designed one component at a time. Transformer inductance and turns ratio affect the semiconductor stresses; switch timing affects core current and diode conduction; and the output filter and feedback loop jointly determine voltage ripple and regulation.</p>
 
                     <div class="callout"><p><strong>What this project demonstrates.</strong> Practical power-stage design and assembly, custom RM12 ferrite magnetics, MOSFET and diode voltage-stress evaluation, LTspice troubleshooting, digital PWM control, and measured output behavior across line and load conditions.</p></div>
-                    <p class="fineprint">Collaborative ECE 469 final project with Shane Morrison. The control-loop architecture is described separately from the steady-state measurements because the exact operating mode used to obtain each data point has not been individually documented.</p>
+                    <!--<p class="fineprint">Collaborative ECE 469 final project with Shane Morrison. The control-loop architecture is described separately from the steady-state measurements because the exact operating mode used to obtain each data point has not been individually documented.</p> !-->
+
                     <h3 id="evidence">8. Oscilloscope and Arduino Measurements</h3>
                     <p>The oscilloscope captures show the output voltage, 100kHz PWM, and output ripple at each operating point. A Tektronix isolated voltage probe was used for voltage measurements. The Arduino serial-monitor screenshots show the measured voltage, ADC readings, duty commands, and PI operating mode. Select an image to view the full-size measurement.</p>
                     
