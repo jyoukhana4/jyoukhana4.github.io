@@ -199,6 +199,58 @@
                     <div class="equation">ΔI<sub>p</sub> = V<sub>IN</sub> D / (L<sub>m</sub> f<sub>sw</sub>) &nbsp;&nbsp; | &nbsp;&nbsp; E = ½ L<sub>m</sub> I<sub>p</sub><sup>2</sup></div>
                     <p>Using the measured inductance rather than an assumed ideal value allowed us to revisit ripple current, peak MOSFET current, and the possibility of core saturation. The magnetic design also required checking winding polarity: an incorrect dot orientation prevents the expected charge/discharge sequence and can make the simulated circuit behave incorrectly.</p>
                     <div class="callout"><p><strong>Magnetic design lesson.</strong> The effective inductance, core air gap, and winding arrangement must be evaluated together. A transformer with a suitable turns ratio can still be unsuitable if its magnetizing inductance produces excessive peak current or its core saturates under load.</p></div>
+                    
+                    
+
+                    <p>
+                    Our initial transformer design used a target magnetizing
+                    inductance of <strong>100&micro;H</strong>, resulting
+                    in a calculated peak primary current of approximately
+                    <strong>6.34 A</strong> at full load. To evaluate
+                    the risk of core saturation, we used the N87
+                    datasheet saturation flux density of 0.39 T at
+                    100&deg;C and the RM12 core's magnetic properties.
+                    For the gapped core, saturation current can be
+                    estimated using its effective permeability:
+                    </p>
+
+                    <div class="equation">
+                    I<sub>sat</sub> &asymp;
+                    B<sub>sat</sub>l<sub>e</sub> /
+                    (&mu;<sub>0</sub>&mu;<sub>e</sub>N<sub>p</sub>)
+                    </div>
+
+                    <p>
+                    Using the measured magnetizing inductance of
+                    <strong>91&micro;H</strong>, the effective relative
+                    permeability was approximately 110.4.
+                    Substituting this value into the saturation-current
+                    equation:
+                    </p>
+
+                    <div class="equation">
+                    I<sub>sat</sub> &asymp;
+                    (0.39 &times; 0.057) /
+                    (4&pi; &times; 10<sup>-7</sup> &times; 110.4 &times; 16)
+                    &asymp; 10.0 A
+                    </div>
+
+                    <p>
+                    The measured inductance was slightly below our
+                    original 100&micro;H target, increasing the
+                    theoretical peak primary current from
+                    <strong>6.34 A</strong> to approximately
+                    <strong>6.43 A</strong> under the original design
+                    assumptions. This remained below the estimated
+                    saturation-current limit of <strong>10.0 A</strong>
+                    and above the minimum inductance required for CCM.
+                    The results indicated sufficient nominal saturation
+                    margin for the intended operating conditions.
+                    </p>
+
+                    
+
+
 
                     <h3 id="switching">3. Switching MOSFET, Rectifier, and Voltage Stress</h3>
                     <p>The power stage uses a <strong>low-side MOSFET</strong> to control primary current and a unidirectional rectifier on the secondary. Semiconductor voltage rating is especially important because the MOSFET must withstand both the input voltage and the reflected secondary voltage during its OFF interval.</p>
