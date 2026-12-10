@@ -12,34 +12,72 @@
         <meta name="description" content="Electrical engineering projects in RF design, power electronics, controls, analog IC design, and FPGA systems." />
         <link rel="stylesheet" href="assets/css/main.css" />
         <style>
-            /* Small, page-specific improvements; existing Spectral styles still apply. */
-            .project-entry::after {
-                content: "";
+            /* Project listing layout; the existing Spectral theme still applies. */
+            .project-group-heading h2 {
+                margin-bottom: 1.5em;
+                padding-bottom: 0.65em;
+                border-bottom: 2px solid rgba(0, 0, 0, 0.12);
+            }
+            .personal-projects {
+                border-top: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            .project-entry {
+                padding-bottom: 1.75em;
+            }
+            .project-entry + .project-entry {
+                padding-top: 1.75em;
+                border-top: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            .project-entry h3 {
+                margin: 0 0 1em;
+            }
+            .project-content {
+                display: grid;
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 1.75em;
+                align-items: start;
+            }
+            .project-content .project-thumbnail {
                 display: block;
-                clear: both;
+                width: 100%;
+                margin: 0;
+                border: 0;
             }
-            .project-entry .image.left {
-                margin-bottom: 0.8em;
+            .project-thumbnail a {
+                display: block;
+                border: 0;
             }
-            .project-entry .image.left img {
-                width: 180px;
-                max-width: 100%;
+            .project-thumbnail img {
+                display: block;
+                width: 100%;
                 height: auto;
+                border-radius: 3px;
+            }
+            .project-text {
+                min-width: 0;
+            }
+            .project-text .project-category {
                 display: block;
+                font-weight: 700;
+                margin: 0 0 0.65em;
             }
-            .project-entry .project-category {
-                font-weight: 600;
-            }
-            .project-entry .project-description {
+            .project-text .project-description {
                 line-height: 1.75;
+                margin: 0;
             }
-            .project-entry hr {
-                clear: both;
-                margin: 2.6em 0 0;
+            @media screen and (max-width: 736px) {
+                .project-content {
+                    grid-template-columns: 165px minmax(0, 1fr);
+                    gap: 1.2em;
+                }
             }
             @media screen and (max-width: 480px) {
-                .project-entry .image.left img {
-                    width: 140px;
+                .project-content {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 1em;
+                }
+                .project-content .project-thumbnail {
+                    max-width: 220px;
                 }
             }
         </style>
@@ -72,171 +110,200 @@
             <article id="main">
                 <header>
                     <h2>Projects</h2>
-                    <p>Personal and coursework projects</p>
+                    <p>Course projects and personal projects</p>
                 </header>
-                <section class="wrapper style5">
-
-                   <!-- NEW: Synchronous Buck Converter -->
-                <!--     <div class="inner project-entry">
-                        <h3><a href="Project/synchronous-buck-portfolio.html">Synchronous Buck Converter</a></h3>
-                        <p>
-                            <a class="image left" href="Project/synchronous-buck-portfolio.html" aria-label="Read about the synchronous buck converter">
-                                <img src="images/projects/synchronous-buck/prototype.png"
-                                     alt="Synchronous buck converter prototype"
-                                     loading="lazy" />
-                            </a>
-                            <span class="project-category">Independent Power Electronics Project &mdash; Control in Progress</span>
-                        </p>
-                        <p class="project-description">
-                            Developed a synchronous DC-DC buck converter project using complementary MOSFET switching
-                            and PWM control. Investigated duty-cycle response, continuous and discontinuous inductor
-                            current, switching behavior, and converter losses. Closed-loop output-voltage regulation
-                            remains in development while comparing analog, digital, and embedded control approaches.
-                        </p>
-                        <hr />
+                <section class="wrapper style5" id="course-projects">
+                    <div class="inner project-group-heading">
+                        <h2>Course Projects</h2>
                     </div>
-                -->
 
-                <div class="inner project-entry">
-                        <h3><a href="Project/flyback.html">Isolated Flyback DC–DC Converter with Feedback Control</a></h3>
-                        <p>
-                            <a class="image left" href="Project/flyback.html" aria-label="Read about the Flyback">
-                                <img src="images/projects/flyback/flyback.jpg"
-                                     alt="converter prototype"
-                                     loading="lazy" />
-                            </a>
-                            <span class="project-category">(ECE 469) Power Electronics Lab Project </span>
-                        </p>
-                        <p class="project-description">
-                        Designed and built a 100 W flyback DC–DC converter
-                        with a transformer-isolated power stage, operating
-                        from a 30–60 V input at 100 kHz. Designed and wound
-                        a custom ferrite transformer, selected power
-                        semiconductors, and implemented Arduino-based PI
-                        feedback control to regulate the output to 48 V.
-                        Achieved 47.9–48.4 V across tested input and load
-                        conditions, with 200–600 mV output voltage ripple.
-                        </p>
-                        <hr />
-                    </div> 
-
-                <div class="inner project-entry">
-                    <h3>
-                        <a href="Project/fm-receiver.html">
-                            Frequency-Modulation (FM) Superheterodyne Receiver
-                        </a>
-                    </h3>
-                    <p>
-                        <a class="image left" href="Project/fm-receiver.html">
-                            <img src="images/projects/fm-receiver/fm-system-architecture.png"
-                                alt="FM receiver system architecture"
-                                loading="lazy" />
-                        </a>
-                        <span class="project-category">
-                            (ECE 453) Wireless Communication Systems Project
-                        </span>
-                    </p>
-                    <p class="project-description">
-                        Built and integrated a superheterodyne FM receiver
-                        with a 10.7 MHz intermediate frequency, a matched
-                        ceramic IF filter, a varactor-tuned oscillator, and
-                        a custom NJM14570 quadrature demodulator PCB.
-                        Analyzed mixer and amplifier architectures using
-                        Keysight ADS and successfully recovered both a
-                        test tone and voice transmitted by our FM transmitter.
-                    </p>
-                    <hr />
-                </div>
-
-                    <!-- NEW: Independent MAX2606 FM Transmitter -->
                     <div class="inner project-entry">
-                        <h3><a href="Project/fm-transmitter.html">FM Voice Transmitter</a></h3>
-                        <p>
-                            <a class="image left" href="Project/fm-transmitter.html" aria-label="Read about the FM voice transmitter">
-                                <img src="images/projects/fm-transmitter/pcb-3d.png"
-                                     alt="3D rendering of the MAX2606 FM transmitter PCB"
-                                     loading="lazy" />
+                        <h3><a href="Project/flyback.html">Isolated Flyback DC–DC Converter with Feedback Control</a></h3>
+                        <div class="project-content">
+                            <a class="project-thumbnail" href="Project/flyback.html" aria-label="Read about the Flyback">
+                                <img src="images/projects/flyback/flyback.jpg" alt="converter prototype" loading="lazy" />
                             </a>
-                            <span class="project-category">Independent RF PCB Design</span>
-                        </p>
-                        <p class="project-description">
-                        Designed a 2-layer FM transmitter PCB in KiCad around the MAX2606 VCO, targeting the 88–108 MHz FM
-                        broadcast band, integrating adjustable carrier tuning, an electret microphone for voice modulation of the FM
-                        carrier, regulated 3.3V LDO supply, and SMA port for connection to test equipment. 
-                        Validated the prototype by characterizing RF performance using a spectrum analyzer. Measuring a 97.5–105.5 MHz
-                        carrier tuning range with −18 to −16 dBm RF output power while observing voice-modulated FM sidebands.
-                        </p>
-                        <hr />
-                    </div>               
-                    <!-- Existing projects: descriptions preserved -->
+                            <div class="project-text">
+                                <span class="project-category">(ECE 469) Power Electronics Lab Project</span>
+                                <p class="project-description">
+                                    Designed and built a 100 W isolated flyback converter operating at
+                                    100 kHz from a 30–60 V input. Implemented a custom ferrite
+                                    transformer and Arduino-based PI feedback, achieving 47.9–48.4 V
+                                    output with 200–600 mV ripple across tested input and load
+                                    conditions.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inner project-entry">
+                        <h3>
+                            <a href="Project/fm-receiver.html">
+                                Frequency-Modulation (FM) Superheterodyne Receiver
+                            </a>
+                        </h3>
+                        <div class="project-content">
+                            <a class="project-thumbnail" href="Project/fm-receiver.html">
+                                <img src="images/projects/fm-receiver/fm-system-architecture.png" alt="FM receiver system architecture" loading="lazy" />
+                            </a>
+                            <div class="project-text">
+                                <span class="project-category">(ECE 453) Wireless Communication Systems Project</span>
+                                <p class="project-description">
+                                    Built and integrated a superheterodyne FM receiver with a 10.7 MHz
+                                    IF, matched ceramic filter, varactor-tuned oscillator, and custom
+                                    NJM14570 quadrature demodulator PCB. Analyzed mixer and amplifier
+                                    architectures in Keysight ADS and successfully recovered transmitted
+                                    voice and test tones.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inner project-entry">
+                        <h3><a href="Project/LDO.html">Low Dropout Regulator Integrated Circuit</a></h3>
+                        <div class="project-content">
+                            <span class="project-thumbnail">
+                                <a href="images/projects/LDO/483-schematic.png">
+                                    <img src="images/projects/LDO/483-schematic.png" alt="Low-dropout regulator schematic" loading="lazy" />
+                                </a>
+                            </span>
+                            <div class="project-text">
+                                <span class="project-category">(ECE 483) Analog IC Design Project</span>
+                                <p class="project-description">
+                                    Designed a 180 nm CMOS LDO in Cadence using a folded-cascode error
+                                    amplifier and voltage feedback. Achieved approximately 1.2 V output
+                                    over a 0.1–10 mA load range, with 14 µV/mA load regulation, 60 µV/V
+                                    line regulation, and 66.2–87° phase margin.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inner project-entry">
+                        <h3><a href="Project/cmos-test-chip.html">130nm CMOS Ring Oscillator Test Chip</a></h3>
+                        <div class="project-content">
+                            <a class="project-thumbnail" href="Project/cmos-test-chip.html">
+                                <img src="images/projects/cmos-test-chip/full-die-mesh.png" alt="SKY130 CMOS Test Chip Layout" loading="lazy" />
+                            </a>
+                            <div class="project-text">
+                                <span class="project-category">(ECE 482) Digital IC Design Project</span>
+                                <p class="project-description">
+                                    Designed a 130 nm CMOS test chip with three ring oscillators,
+                                    programmable capacitive loading, transmission-gate selection,
+                                    mixed-voltage input circuitry, a frequency divider, and a tapered
+                                    output buffer. Post-layout HSPICE simulations verified 712 MHz
+                                    oscillation and an 85.7% reduction in output-inactive VDD power
+                                    through routing optimization.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="inner project-entry">
                         <h3><a href="Project/control.html">Reaction Wheel Pendulum</a></h3>
-                        <p>
-                            <span class="image left">
-                                <a href="images/projects/control/pendulum.jpg"><img src="images/projects/control/pendulum.jpg" alt="Reaction wheel pendulum" loading="lazy" /></a>
+                        <div class="project-content">
+                            <span class="project-thumbnail">
+                                <a href="images/projects/control/pendulum.jpg">
+                                    <img src="images/projects/control/pendulum.jpg" alt="Reaction wheel pendulum" loading="lazy" />
+                                </a>
                             </span>
-                            (ECE 486) Control Systems Project
-                        </p>
-                        <p class="project-description">
-                            Designed a real-time control system for a reaction wheel pendulum to achieve swing-up stabilization of a
-                            pendulum arm using the reaction torque generated by a DC motor driven flywheel.
-                            Designed and tested an observer-based controller to estimate unmeasured velocity states and improve real-time
-                            stabilization performance.
-                            Achieved swing-up, inverted stabilization, and switching control between downward and inverted equilibria on
-                            embedded hardware (TI-C2000 + Simulink) using friction compensation, state feedback, and observer-based
-                            state estimation.
-                        </p>
-                        <hr />
-                    </div>
-
-                    <div class="inner project-entry">
-                        <h3><a href="Project/LDO.html">Low Dropout Regulator</a></h3>
-                        <p>
-                            <span class="image left">
-                                <a href="images/projects/LDO/483-schematic.png"><img src="images/projects/LDO/483-schematic.png" alt="Low-dropout regulator schematic" loading="lazy" /></a>
-                            </span>
-                            (ECE 483) Analog IC Design Project
-                        </p>
-                        <p class="project-description">
-                            Designed a CMOS LDO designed in cadence 180nm technology, Delivering ~1.2V output voltage for a range of 0.1-10mA of load current.
-                            Implemented Folded-Cascode amplifier architecture with reference voltage and feedback as error amplifier.
-                            Achieved DC load regulation of 14uV/mA and DC line regulation of 60uV/V.
-                            minimal output noise, and loop-gain phase margin from 66.2 to 87 from a
-                            range of 0.1mA-10mA.
-                        </p>
-                        <hr />
-                    </div>
-
-                    <div class="inner project-entry">
-                        <h3><a href="Project/ac-dc-ps.html">AC-DC Power supply w/ Amplification</a></h3>
-                        <p>
-                            <span class="image left">
-                                <a href="images/projects/ACDCsupply/powersupply_pcb.JPG"><img src="images/projects/ACDCsupply/powersupply_pcb.JPG" alt="AC-DC power supply PCB" loading="lazy" /></a>
-                            </span>
-                        </p>
-                        <p class="project-description">
-                            Designed and tested a regulated multi-stage AC-DC power supply; stepped down 120VAC to 25VAC via a
-                            transformer, converting to a stable 9.5V DC output with low ripple.
-                            Implemented the conversion stage using a full-bridge rectifier, capacitor filter, Zener voltage reference, op-amp gain
-                            stage, and BJT current boost stage.
-                            Designed a custom PCB in KiCad, optimizing trace widths for high-current paths through the rectifier and boost
-                            stages to manage thermal dissipation and minimize resistive losses.
-                        </p>
-                        <hr />
+                            <div class="project-text">
+                                <span class="project-category">(ECE 486) Control Systems Project</span>
+                                <p class="project-description">
+                                    Developed and tested a real-time reaction wheel pendulum controller
+                                    using TI-C2000 hardware and Simulink. Achieved swing-up, inverted
+                                    stabilization, and switching between equilibria using state
+                                    feedback, friction compensation, and observer-based velocity
+                                    estimation.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="inner project-entry">
                         <h3><a href="Project/fpgatetris.html">Tetris on FPGA</a></h3>
-                        <p>
-                            <span class="image left">
-                                <a href="images/projects/fpgatetris_env.jpg"><img src="images/projects/fpga-tetris/fpgatetris_env.jpg" alt="Tetris running on FPGA hardware" loading="lazy" /></a>
+                        <div class="project-content">
+                            <span class="project-thumbnail">
+                                <a href="images/projects/fpgatetris_env.jpg">
+                                    <img src="images/projects/fpga-tetris/fpgatetris_env.jpg" alt="Tetris running on FPGA hardware" loading="lazy" />
+                                </a>
                             </span>
-                            (ECE 385) Digital Systems Laboratory Final Project
-                        </p>
-                        <p class="project-description">
-                            Designed with system-on-chip MicroBlaze softcore processor, used to handle USB input. Capable of HDMI display, the game is controlled using a standard USB keyboard, as well as having AUDIO output through AUDIO OUT of FPGA board.
-                        </p>
+                            <div class="project-text">
+                                <span class="project-category">(ECE 385) Digital Systems Laboratory Final Project</span>
+                                <p class="project-description">
+                                    Implemented Tetris on an FPGA using a MicroBlaze soft-core processor
+                                    for USB keyboard input, with HDMI video output and audio playback
+                                    through the FPGA board.
+                                </p>
+                            </div>
+                        </div>
                     </div>
+                </section>
+
+                <section class="wrapper style5 personal-projects" id="personal-projects">
+                    <div class="inner project-group-heading">
+                        <h2>Personal Projects</h2>
+                    </div>
+
+                    <div class="inner project-entry">
+                        <h3><a href="Project/fm-transmitter.html">FM Voice Transmitter</a></h3>
+                        <div class="project-content">
+                            <a class="project-thumbnail" href="Project/fm-transmitter.html" aria-label="Read about the FM voice transmitter">
+                                <img src="images/projects/fm-transmitter/pcb-3d.png" alt="3D rendering of the MAX2606 FM transmitter PCB" loading="lazy" />
+                            </a>
+                            <div class="project-text">
+                                <span class="project-category">Independent RF PCB Design Project</span>
+                                <p class="project-description">
+                                    Designed and tested a two-layer KiCad FM transmitter PCB using the
+                                    MAX2606 VCO, electret microphone, adjustable carrier tuning, and
+                                    regulated 3.3 V supply. Spectrum analyzer measurements verified a
+                                    97.5–105.5 MHz tuning range, −18 to −16 dBm RF output power, and
+                                    voice-modulated sidebands.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inner project-entry">
+                        <h3><a href="Project/ac-dc-ps.html">AC-DC Power supply w/ Amplification</a></h3>
+                        <div class="project-content">
+                            <span class="project-thumbnail">
+                                <a href="images/projects/ACDCsupply/powersupply_pcb.JPG">
+                                    <img src="images/projects/ACDCsupply/powersupply_pcb.JPG" alt="AC-DC power supply PCB" loading="lazy" />
+                                </a>
+                            </span>
+                            <div class="project-text">
+                                <span class="project-category">Independent Power Electronics PCB Design Project</span>
+                                <p class="project-description">
+                                    Designed a custom KiCad PCB for a regulated AC–DC power supply
+                                    converting 120 V AC to a stable 9.5 V DC output. Integrated a
+                                    step-down transformer, bridge rectifier, capacitor filter, Zener
+                                    reference, op-amp gain stage, and BJT current boost stage,
+                                    optimizing high-current PCB routing.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Synchronous Buck Converter (hidden until ready)
+                    <div class="inner project-entry">
+                        <h3><a href="Project/synchronous-buck-portfolio.html">Synchronous Buck Converter</a></h3>
+                        <div class="project-content">
+                            <a class="project-thumbnail" href="Project/synchronous-buck-portfolio.html" aria-label="Read about the synchronous buck converter">
+                                <img src="images/projects/synchronous-buck/prototype.png" alt="Synchronous buck converter prototype" loading="lazy" />
+                            </a>
+                            <div class="project-text">
+                                <span class="project-category">Independent Power Electronics Project &mdash; Control in Progress</span>
+                                <p class="project-description">
+                                    Developed a synchronous DC–DC buck converter using complementary
+                                    MOSFET switching and PWM control. Investigated duty-cycle response,
+                                    inductor conduction modes, switching behavior, and losses.
+                                    Closed-loop voltage regulation remains in development.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    -->
                 </section>
             </article>
 

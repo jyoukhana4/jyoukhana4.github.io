@@ -1,0 +1,900 @@
+<!DOCTYPE HTML>
+<!-- Spectral by HTML5 UP | html5up.net | @ajlkn | CCA 3.0 -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <title>130nm CMOS Ring Oscillator Test Chip | John Youkhana</title>
+        <meta content="ECE 482 digital IC design: SKY130 CMOS test chip, three ring oscillators, transmission-gate multiplexer, mixed-voltage input circuitry, post-layout HSPICE verification and low-power routing optimization." name="description"/>
+        <link href="../assets/css/main.css" rel="stylesheet"/>
+        <style>
+            .ic-page {
+                color:#363944;
+                max-width:1050px;
+                margin:0 auto;
+            }
+
+            .ic-page p {
+                line-height:1.8;
+                margin-bottom:1.1em;
+            }
+
+            .ic-page h3 {
+                color:#293747;
+                margin:2em 0 .7em;
+                scroll-margin-top:5em;
+            }
+
+            .ic-page h4 {
+                color:#3c4f60;
+                margin:1.5em 0 .6em;
+            }
+
+            .ic-page .eyebrow {
+                font-size:.79em;
+                font-weight:700;
+                letter-spacing:.1em;
+                text-transform:uppercase;
+                color:#587b8d;
+                margin:0 0 .6em;
+            }
+
+            .ic-page .lead {
+                font-size:1.09em;
+            }
+
+            .ic-page .fineprint {
+                font-size:.88em;
+                color:#64717c;
+            }
+
+            .ic-page .tags {
+                color:#587181;
+                font-size:.87em;
+            }
+
+            .ic-page .links {
+                display:flex;
+                flex-wrap:wrap;
+                gap:.65em;
+                margin:1.3em 0 2em;
+            }
+
+            .ic-page .links a {
+                margin:0;
+            }
+
+            .ic-page .metrics {
+                display:grid;
+                grid-template-columns:repeat(4,minmax(0,1fr));
+                gap:1em;
+                margin:1.5em 0 2em;
+            }
+
+            .ic-page .metric {
+                border:1px solid #dce4ea;
+                border-radius:8px;
+                background:#f7fafc;
+                padding:1em;
+            }
+
+            .ic-page .number {
+                display:block;
+                font-size:1.3em;
+                font-weight:700;
+                color:#244c65;
+                line-height:1.4;
+            }
+
+            .ic-page .label-text {
+                display:block;
+                color:#62717d;
+                font-size:.77em;
+                line-height:1.5;
+                margin-top:.5em;
+            }
+
+            .ic-page .contents {
+                border:1px solid #dee5e9;
+                background:#fafcfd;
+                padding:1.1em 1.4em;
+                border-radius:8px;
+                margin:2em 0;
+            }
+
+            .ic-page .contents ul {
+                columns:2;
+                margin:.7em 0 0;
+                padding-left:1.4em;
+            }
+
+            .ic-page .contents li {
+                break-inside:avoid;
+                margin-bottom:.3em;
+            }
+
+            .ic-page .contents a {
+                color:#2d627d;
+            }
+
+            .ic-page .figure {
+                margin:1.5em 0 2em;
+                min-width:0;
+            }
+
+            .ic-page .figure img {
+                display:block;
+                width:100%;
+                height:auto;
+                border:1px solid #dce6eb;
+                border-radius:7px;
+                background:#fff;
+            }
+
+            .ic-page .figure a {
+                display:block;
+                border:0;
+            }
+
+            .ic-page figcaption {
+                color:#64717c;
+                font-size:.86em;
+                line-height:1.6;
+                margin-top:.6em;
+                text-align:center;
+            }
+
+            .ic-page .architecture-figure {
+                max-width:498px;
+                margin:1.5em auto 2em;
+            }
+
+            .ic-page .figure-grid {
+                display:grid;
+                grid-template-columns:repeat(2,minmax(0,1fr));
+                gap:1.3em;
+                align-items:start;
+                margin:1.4em 0;
+            }
+
+            .ic-page .figure-grid .figure {
+                margin:0 0 .6em;
+            }
+
+            .ic-page .figure-grid .wide {
+                grid-column:1/-1;
+            }
+
+            .ic-page .table-wrap {
+                overflow-x:auto;
+                margin:1em 0 1.8em;
+            }
+
+            .ic-page table {
+                min-width:510px;
+                width:100%;
+                margin:0;
+            }
+
+            .ic-page td,.ic-page th {
+                vertical-align:top;
+            }
+
+            .ic-page .eq {
+                background:#f7fafc;
+                border-left:3px solid #52829a;
+                padding:.9em;
+                text-align:center;
+                font:1.1em Georgia,serif;
+                margin:1.1em 0;
+            }
+
+            .ic-page .signal-flow {
+                display:flex;
+                align-items:center;
+                gap:.5em;
+                flex-wrap:wrap;
+                justify-content:center;
+                background:#f5f8fa;
+                border:1px solid #dce4ea;
+                padding:1em;
+                border-radius:7px;
+                margin:1.3em 0;
+            }
+
+            .ic-page .signal-flow b {
+                background:white;
+                border:1px solid #c8d8e2;
+                padding:.6em .75em;
+                border-radius:5px;
+                font-size:.85em;
+                text-align:center;
+            }
+
+            .ic-page .signal-flow span {
+                color:#647d8d;
+            }
+
+            .ic-page .bottom-nav {
+                margin:2em 0;
+                display:flex;
+                gap:1em;
+                flex-wrap:wrap;
+            }
+
+            .ic-page .hero {
+                max-width:100%;
+                margin:1.5em auto 2em;
+            }
+
+            @media(max-width:800px) {
+                .ic-page .metrics {
+                    grid-template-columns:repeat(2,minmax(0,1fr));
+                }
+                .ic-page .contents ul {
+                    columns:1;
+                }
+            }
+
+            @media(max-width:650px) {
+                .ic-page .figure-grid {
+                    grid-template-columns:1fr;
+                }
+                .ic-page .metric {
+                    padding:.75em;
+                }
+                .ic-page .number {
+                    font-size:1.08em;
+                }
+                .ic-page figcaption {
+                    text-align:left;
+                }
+            }
+        </style>
+    </head>
+    <body class="is-preload">
+        <div id="page-wrapper">
+            <header id="header">
+                <h1><a href="../index.html">John Youkhana</a></h1>
+                <nav id="nav">
+                    <ul>
+                        <li class="special">
+                            <a class="menuToggle" href="#menu"><span>Menu</span></a>
+                            <div id="menu">
+                                <ul>
+                                    <li><a href="../index.html">Home</a></li>
+                                    <li><a href="../aboutme.html">About Me</a></li>
+                                    <li><a href="../projects.html">Projects</a></li>
+                                    <li><a href="../coursework.html">Courses</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+            <article id="main">
+                <header>
+                    <h2>130nm CMOS Ring Oscillator Test Chip</h2>
+                    <p>Digital IC Design &bull; CMOS Layout &bull; Post-Layout Verification</p>
+                </header>
+                <section class="wrapper style5">
+                    <div class="inner ic-page">
+                        <p class="eyebrow">
+                            ECE 482 &middot; Digital IC Design &middot; Fall 2026 &middot; University of Illinois
+                            Urbana-Champaign
+                        </p>
+                        <h3 style="margin-top:.35em">Designing a CMOS Test Chip for Characterization of Hot Carrier Degradation</h3>
+                        <p class="lead">
+                            The project involved designing and verifying a <strong>130 nm CMOS test chip</strong>
+                            for characterizing hot-carrier degradation under different electrical stress
+                            conditions. The chip integrates three ring oscillators, programmable capacitive
+                            loading, a transmission-gate multiplexer, mixed-voltage input circuitry, a frequency
+                            divider, and a high-drive output superbuffer.
+                        </p>
+                        <p>
+                            The circuits were implemented in Cadence Virtuoso using the SKY130 PDK and evaluated
+                            through post-layout HSPICE transient simulations. The design met the reported
+                            oscillator frequency and slew-rate targets while substantially reducing readout-domain
+                            power through physical routing improvements.
+                        </p>
+                        <p class="tags">
+                            Cadence Virtuoso &nbsp;&middot;&nbsp; SKY130 PDK &nbsp;&middot;&nbsp; HSPICE
+                            &nbsp;&middot;&nbsp; C-only parasitic extraction &nbsp;&middot;&nbsp; CMOS physical
+                            design
+                        </p>
+                        <div class="links">
+                            <a class="button primary small" href="#architecture">Design</a>
+                            <a class="button small" href="#results">Simulation Results</a>
+                            <a class="button small" href="#layout">Layout</a>
+                            <a class="button small" href="../projects.html">All Projects</a>
+                        </div>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/top-level-layout.png" rel="noopener" target="_blank">
+                                <img alt="Annotated final top-level CMOS layout with ring oscillators, multiplexer, frequency divider, superbuffer, register and input circuitry" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/top-level-layout.png"/>
+                            </a>
+                            <figcaption>
+                                <strong>Final top-level layout.</strong> The major circuit blocks are labeled, with
+                                upper-level power distribution layers hidden to expose the underlying design.
+                            </figcaption>
+                        </figure>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="number">712 MHz</span>
+                                <span class="label-text">RO A FREQUENCY<br/>Typical-corner simulation</span>
+                            </div>
+                            <div class="metric">
+                                <span class="number">32:1</span>
+                                <span class="label-text">FREQUENCY DIVISION<br/>Five flip-flop stages</span>
+                            </div>
+                            <div class="metric">
+                                <span class="number">85.7%</span>
+                                <span class="label-text">VDD POWER REDUCTION<br/>Output-inactive testbench</span>
+                            </div>
+                            <div class="metric">
+                                <span class="number">0.0637 mm&sup2;</span>
+                                <span class="label-text">CIRCUIT FOOTPRINT<br/>6.37% of allocated die</span>
+                            </div>
+                        </div>
+                        <p class="fineprint">
+                            <strong>Validation scope:</strong> All performance and power values are post-layout
+                            simulation results, not fabricated-silicon measurements. The extracted model includes
+                            interconnect capacitance, but not interconnect resistance.
+                        </p>
+                        <nav class="contents">
+                            <strong>Explore the design</strong>
+                            <ul>
+                                <li><a href="#architecture">1. System architecture</a></li>
+                                <li><a href="#multiplexer">2. Multiplexer</a></li>
+                                <li><a href="#input-circuitry">3. Input buffer and level shifter</a></li>
+                                <li><a href="#oscillators">4. Ring oscillators</a></li>
+                                <li><a href="#output">5. Frequency divider and output buffer</a></li>
+                                <li><a href="#power">6. Power and routing optimization</a></li>
+                                <li><a href="#results">7. Post-layout results</a></li>
+                                <li><a href="#layout">8. Physical layout and tradeoffs</a></li>
+                            </ul>
+                        </nav>
+                        <h3 id="architecture">1. System Architecture</h3>
+                        <p>
+                            The test chip consists of three ring oscillators and a configurable readout path.
+                            External control signals pass through input buffers and level shifters before entering
+                            the internal registers. Strobe1 updates the oscillator-enable signal and the two
+                            programmable capacitor controls, while Strobe2 updates the output-selection signals.
+                            This allows oscillator operation and external readout to be controlled independently.
+                        </p>
+
+                        <figure class="figure architecture-figure">
+                            <a href="../images/projects/cmos-test-chip/system-architecture.png" rel="noopener" target="_blank">
+                                <img src="../images/projects/cmos-test-chip/system-architecture.png"
+                                     alt="System architecture showing buffered external controls, level shifters, registers, three ring oscillators, readout multiplexer, frequency divider and output driver"
+                                     loading="lazy" decoding="async" width="498" height="684" />
+                            </a>
+                            <figcaption>
+                                System architecture from the project specifications. The selectable readout is
+                                implemented as a 4:1 multiplexer with one input tied to VSS, followed by a
+                                divide-by-32 frequency divider and a six-stage output superbuffer.
+                            </figcaption>
+                        </figure>
+
+                        <h4>Supply Voltage Domains</h4>
+                        <p>
+                            The design uses three separate supply domains with a common ground (VSS),
+                            allowing the ring oscillator stress voltage to be controlled independently of the
+                            input interface and measurement circuitry.
+                        </p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Supply</th>
+                                        <th>Voltage</th>
+                                        <th>Circuitry</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>VDDIO</td>
+                                        <td>3.3 V</td>
+                                        <td>High-voltage input buffers for the external control signals.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>VDD</td>
+                                        <td>1.8 V</td>
+                                        <td>Down-converting level shifters, control registers, oscillator readout
+                                            inverters (shown in red), multiplexer, frequency divider, and output
+                                            superbuffer.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>VDDstress</td>
+                                        <td>1.8 V nominal</td>
+                                        <td>Ring oscillators A, B, and C. A separate supply allows the oscillator
+                                            voltage to be elevated during accelerated stress testing.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            The input buffers operate at 3.3 V, while the level shifters accept the buffered
+                            3.3 V signals and produce 1.8 V logic levels. The oscillator outputs are routed
+                            through the dedicated readout inverters to the multiplexer. The selected signal
+                            is divided by 32 before the superbuffer drives the 25 pF off-chip load.
+                            The reported readout simulations use VDDstress at its nominal 1.8 V value.
+                        </p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Design parameter</th>
+                                        <th>Specification</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Technology</td>
+                                        <td>SKY130, 130 nm CMOS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Supply domains</td>
+                                        <td>1.8 V core, 3.3 V I/O, separate oscillator stress supply</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RO A target</td>
+                                        <td>750 MHz &plusmn;10% (TT)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RO B target</td>
+                                        <td>0.5&times;, 0.33&times;, 0.25&times; RO A frequency (&plusmn;25%)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RO C target</td>
+                                        <td>At least 5&times; difference in adjacent-stage slew rates</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Off-chip readout</td>
+                                        <td>&le;50 MHz into 25 pF</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h3 id="multiplexer">2. Transmission-Gate Multiplexer</h3>
+                        <p>
+                            The 4:1 multiplexer was implemented using three cascaded 2:1 transmission-gate
+                            multiplexers. Compared with the decoder-based implementation initially considered, the
+                            selected topology reduces the required logic and transistor count. Complementary select
+                            signals are generated by minimum-sized inverters. The transmission gates use both NMOS
+                            and PMOS devices to maintain full-swing logic while keeping loading on the
+                            high-frequency oscillator outputs low.
+                        </p>
+
+                        <div class="figure-grid">
+                            <figure class="figure">
+                                <a href="../images/projects/cmos-test-chip/mux-schematic.png" rel="noopener" target="_blank">
+                                    <img alt="Two-stage 4:1 multiplexer gate-level schematic" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/mux-schematic.png"/>
+                                </a>
+                                <figcaption>Three 2:1 multiplexers form the selectable readout path.</figcaption>
+                            </figure>
+                            <figure class="figure">
+                                <a href="../images/projects/cmos-test-chip/mux-layout.png" rel="noopener" target="_blank">
+                                    <img alt="Cadence physical layout of the transmission-gate multiplexer" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/mux-layout.png"/>
+                                </a>
+                                <figcaption>
+                                    Transmission-gate multiplexer layout. Minimum-width switching devices reduce
+                                    input capacitance.
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Device / stage</th>
+                                        <th>NMOS W</th>
+                                        <th>PMOS W</th>
+                                        <th>Channel L</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>MUX transmission gate</td>
+                                        <td>0.42 &micro;m</td>
+                                        <td>0.42 &micro;m</td>
+                                        <td>0.15 &micro;m</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MUX select inverter</td>
+                                        <td>0.42 &micro;m</td>
+                                        <td>0.84 &micro;m</td>
+                                        <td>0.15 &micro;m</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h3 id="input-circuitry">3. Input Buffer and Level Shifter</h3>
+                        <p>
+                            The external control signals operate at 3.3 V, while the internal CMOS circuitry
+                            operates at 1.8 V. The four-inverter interface consists of two high-voltage input buffer
+                            stages followed by a down-converting high-voltage inverter powered at 1.8 V and a final
+                            core inverter. The high-voltage devices accommodate the input voltage; the final stage
+                            restores polarity and provides a full-swing internal logic signal.
+                        </p>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/io-schematic.png" rel="noopener" target="_blank">
+                                <img alt="Four-stage input interface with 4x and 8x input buffers, 2x high-voltage level-shifting inverter and 1x core inverter" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/io-schematic.png"/>
+                            </a>
+                            <figcaption>Input buffer and down-converting level shifter architecture.</figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/io-layout.png" rel="noopener" target="_blank">
+                                <img alt="Cadence layout of the input buffer and voltage level shifter" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/io-layout.png"/>
+                            </a>
+                            <figcaption>
+                                Mixed-voltage input circuitry layout. Power-only upper metal is hidden.
+                            </figcaption>
+                        </figure>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Device / stage</th>
+                                        <th>NMOS W</th>
+                                        <th>PMOS W</th>
+                                        <th>Channel L</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Input buffer 4&times; HV</td>
+                                        <td>2 &micro;m</td>
+                                        <td>4 &micro;m</td>
+                                        <td>0.50 &micro;m</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Input buffer 8&times; HV</td>
+                                        <td>4 &micro;m</td>
+                                        <td>8 &micro;m</td>
+                                        <td>0.50 &micro;m</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Level shifter 2&times; HV</td>
+                                        <td>1 &micro;m</td>
+                                        <td>2 &micro;m</td>
+                                        <td>0.50 &micro;m</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Level shifter 1&times; core</td>
+                                        <td>0.42 &micro;m</td>
+                                        <td>0.84 &micro;m</td>
+                                        <td>0.15 &micro;m</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h3 id="oscillators">4. Ring Oscillator Design</h3>
+                        <p>
+                            Each ring oscillator uses 26 inverters and an
+                            enable-controlled NAND2 gate, providing 27 inverting stages. The oscillator design uses
+                            4&times; core inverters; the NAND2 is sized to match the approximate worst-case drive
+                            strength of a 4&times; inverter.
+                        </p>
+                        <h4>RO A &mdash; reference oscillator</h4>
+                        <p>
+                            The baseline oscillator targets 750 MHz at the typical process corner. The final
+                            extracted simulation produced 712 MHz, approximately 5.1% below the target and within
+                            the required tolerance.
+                        </p>
+
+                        <div class="figure-grid">
+                            <figure class="figure">
+                                <a href="../images/projects/cmos-test-chip/ro-a-schematic.png" rel="noopener" target="_blank">
+                                    <img alt="RO A chain of inverters with enable NAND" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-a-schematic.png"/>
+                                </a>
+                                <figcaption>Reference ring oscillator topology.</figcaption>
+                            </figure>
+                            <figure class="figure">
+                                <a href="../images/projects/cmos-test-chip/ro-a-layout.png" rel="noopener" target="_blank">
+                                    <img alt="Cadence layout of ring oscillator A" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-a-layout.png"/>
+                                </a>
+                                <figcaption>RO A transistor layout.</figcaption>
+                            </figure>
+                        </div>
+                        <h4>RO B &mdash; programmable frequency</h4>
+                        <p>
+                            Two switchable vertical-parallel-plate capacitors (7.8 fF and 31.2 fF) at each inverter
+                            output allow the oscillator frequency to be adjusted using NMOS pass transistors. Three
+                            valid address settings produce three frequencies while minimizing the switch transistor
+                            count.
+                        </p>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/ro-b-schematic.png" rel="noopener" target="_blank">
+                                <img alt="RO B ring with two selectable capacitors per inverter output" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-b-schematic.png"/>
+                            </a>
+                            <figcaption>Programmable capacitive loading in RO B.</figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/ro-b-layout.png" rel="noopener" target="_blank">
+                                <img alt="RO B physical layout with rows of VPP capacitors" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-b-layout.png"/>
+                            </a>
+                            <figcaption>
+                                RO B layout showing the repeated capacitor and inverter structures.
+                            </figcaption>
+                        </figure>
+                        <h4>RO C &mdash; alternating transition times</h4>
+                        <p>
+                            Capacitors of 576 fF on alternating inverter outputs create fast and slow nodes. This
+                            produces different gate and drain voltage trajectories at adjacent NMOS devices,
+                            allowing the electrical stress conditions to be compared. The simulated fast-to-slow
+                            slew-rate ratios were approximately 10.49&times; on rising edges and 5.52&times; on
+                            falling edges.
+                        </p>
+
+                        <div class="figure-grid">
+                            <figure class="figure">
+                                <a href="../images/projects/cmos-test-chip/ro-c-schematic.png" rel="noopener" target="_blank">
+                                    <img alt="RO C topology with capacitors on alternating inverter outputs" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-c-schematic.png"/>
+                                </a>
+                                <figcaption>Alternating load capacitance in RO C.</figcaption>
+                            </figure>
+                            <figure class="figure">
+                                <a href="../images/projects/cmos-test-chip/ro-c-layout.png" rel="noopener" target="_blank">
+                                    <img alt="RO C physical layout showing large capacitor banks" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-c-layout.png"/>
+                                </a>
+                                <figcaption>RO C layout with VPP capacitor banks.</figcaption>
+                            </figure>
+                        </div>
+                        <h3 id="output">5. Frequency Divider and Output Superbuffer</h3>
+                        <p>
+                            The five-stage frequency divider uses positive-edge-triggered D flip-flops with
+                            inverted-output feedback. Each stage divides the frequency by two, for an overall
+                            division ratio of 32. RO A reaches approximately 961 MHz at the fast process corner, so
+                            five stages keep the expected readout frequency near 30 MHz, below the 50 MHz limit.
+                        </p>
+                        <div class="eq">
+                            f<sub>OUT</sub> = f<sub>OSC</sub> / 2<sup>5</sup>
+                        </div>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/divider-schematic.png" rel="noopener" target="_blank">
+                                <img alt="Five-stage D flip-flop frequency divider" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/divider-schematic.png"/>
+                            </a>
+                            <figcaption>Five cascaded toggle stages provide divide-by-32 readout.</figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/divider-layout.png" rel="noopener" target="_blank">
+                                <img alt="Five flip-flop physical layout" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/divider-layout.png"/>
+                            </a>
+                            <figcaption>Physical implementation of the five-stage divider.</figcaption>
+                        </figure>
+                        <p>
+                            The output superbuffer uses six progressively sized CMOS inverters (1&times;, 4&times;,
+                            16&times;, 64&times;, 256&times;, and 1024&times;) to drive the 25 pF external load
+                            without imposing that capacitance directly on the frequency divider. This allowed much
+                            of the upstream circuitry to retain minimum transistor sizes. An even number of stages
+                            preserves signal polarity.
+                        </p>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/superbuffer-schematic.png" rel="noopener" target="_blank">
+                                <img alt="Six-stage tapered inverter chain ending in a 1024x inverter and 25 pF load" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/superbuffer-schematic.png"/>
+                            </a>
+                            <figcaption>Gate-level design of the tapered output buffer.</figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/superbuffer-layout.png" rel="noopener" target="_blank">
+                                <img alt="Long multi-finger inverter chain physical layout" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/superbuffer-layout.png"/>
+                            </a>
+                            <figcaption>Physical layout of the high-drive output superbuffer.</figcaption>
+                        </figure>
+                        <h3 id="power">6. Power and Routing Optimization</h3>
+                        <p>
+                            The initial chip floorplan required high-frequency oscillator outputs to travel as far
+                            as 470 &micro;m. We reorganized the layout so that the longest such route was
+                            approximately 160 &micro;m and was driven by the lowest-frequency oscillator rather
+                            than the highest-frequency oscillator. This reduced the capacitive load on the fastest
+                            signal paths.
+                        </p>
+                        <div class="eq">
+                            P<sub>dynamic</sub> = &alpha; C V<sub>DD</sub><sup>2</sup> f
+                        </div>
+                        <p>
+                            At fixed supply voltage, dynamic power scales with switching activity, frequency, and
+                            capacitance. Because our extraction includes interconnect capacitance, the revised
+                            layout could be compared directly against the initial design in simulation.
+                        </p>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/previous-layout.png" rel="noopener" target="_blank">
+                                <img alt="Early chip layout with long signal routes between oscillator region and readout circuitry" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/previous-layout.png"/>
+                            </a>
+                            <figcaption>Original layout before high-frequency routing optimization.</figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/routing-power-comparison.png" rel="noopener" target="_blank">
+                                <img alt="Two bar charts of simulated VDD power, 382.01 to 54.68 microwatts and 3.02 to 2.71 milliwatts" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/routing-power-comparison.png"/>
+                            </a>
+                            <figcaption>
+                                VDD supply power before and after the routing redesign. Each panel uses its own
+                                units and scale.
+                            </figcaption>
+                        </figure>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Power test</th>
+                                        <th>Original VDD</th>
+                                        <th>Optimized VDD</th>
+                                        <th>Reduction</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TB1: output inactive</td>
+                                        <td>382.01 &micro;W</td>
+                                        <td>54.68 &micro;W</td>
+                                        <td>85.7%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TB2: RO A selected</td>
+                                        <td>3.0249 mW</td>
+                                        <td>2.7055 mW</td>
+                                        <td>10.6%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            The oscillator stress supply remained approximately 2.69 mW in both optimized power
+                            tests. The VDD reductions above are specific to the core/readout supply, not total chip
+                            power. In TB1 the output path is inactive, so the remaining VDD switching power is
+                            primarily associated with the oscillator output inverters. In TB2 the divider and
+                            output buffer are actively switching.
+                        </p>
+                        <h3 id="results">7. Post-Layout Simulation Results</h3>
+                        <p>
+                            Functional verification used the instructor-provided HSPICE testbenches. The oscillator
+                            enable register, output selection, frequency division, programmable frequency,
+                            alternating slew rates, and shutdown/restart behavior were evaluated using extracted
+                            circuit netlists.
+                        </p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Operating mode</th>
+                                        <th>Internal oscillator</th>
+                                        <th>External OUT</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RO A (TT)</td>
+                                        <td>712 MHz</td>
+                                        <td>22.2 MHz</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RO B, a1a0 = 01</td>
+                                        <td>393 MHz</td>
+                                        <td>12.3 MHz</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RO B, a1a0 = 10</td>
+                                        <td>269 MHz</td>
+                                        <td>8.42 MHz</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RO B, a1a0 = 11</td>
+                                        <td>217 MHz</td>
+                                        <td>6.79 MHz</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RO C (TT)</td>
+                                        <td>80.1 MHz</td>
+                                        <td>&asymp;2.50 MHz (calculated)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RO A (FF)</td>
+                                        <td>&asymp;961 MHz</td>
+                                        <td>&asymp;30.0 MHz (calculated)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/ro-a-waveform.png" rel="noopener" target="_blank">
+                                <img alt="Post-layout waveform of RO A and divided OUT" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-a-waveform.png"/>
+                            </a>
+                            <figcaption>
+                                RO A verification at the typical corner: 712 MHz internally and 22.2 MHz at the
+                                output.
+                            </figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/ro-b-waveform.png" rel="noopener" target="_blank">
+                                <img alt="RO B transient waveform with selectable frequencies" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-b-waveform.png"/>
+                            </a>
+                            <figcaption>
+                                Programmable RO B waveform showing frequency changes as the control address is
+                                updated.
+                            </figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/ro-c-waveform.png" rel="noopener" target="_blank">
+                                <img alt="Waveforms showing the fast and slow nodes of RO C" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/ro-c-waveform.png"/>
+                            </a>
+                            <figcaption>
+                                RO C transition-time comparison. Both rise and fall slew-rate ratios exceed the
+                                5&times; target.
+                            </figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/shutdown-waveform.png" rel="noopener" target="_blank">
+                                <img alt="Transient simulation showing oscillator shutdown and restart" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/shutdown-waveform.png"/>
+                            </a>
+                            <figcaption>
+                                Shutdown/restart verification: oscillator switching stops and resumes while readout
+                                selection is retained.
+                            </figcaption>
+                        </figure>
+                        <h3 id="layout">8. Physical Layout and Engineering Tradeoffs</h3>
+                        <p>
+                            The final report estimates a circuit footprint of <strong>0.0637 mm&sup2;</strong>
+                            (6.37% of the allocated 1 mm&sup2; die). The estimate uses two rectangular regions
+                            enclosing the circuitry and local interconnect, excluding the unused die area,
+                            peripheral bond pads, and global power distribution mesh.
+                        </p>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/footprint.png" rel="noopener" target="_blank">
+                                <img alt="Final chip layout with area measurement rulers" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/footprint.png"/>
+                            </a>
+                            <figcaption>
+                                Final circuit-area measurement using the two-region footprint convention.
+                            </figcaption>
+                        </figure>
+                        <figure class="figure">
+                            <a href="../images/projects/cmos-test-chip/full-die-mesh.png" rel="noopener" target="_blank">
+                                <img alt="Full die CAD view with pads and power distribution mesh visible" decoding="async" loading="lazy" src="../images/projects/cmos-test-chip/full-die-mesh.png"/>
+                            </a>
+                            <figcaption>
+                                Full-die CAD view including the power distribution mesh and peripheral pads. This
+                                supplemental screenshot is not used for final area or performance measurements.
+                            </figcaption>
+                        </figure>
+                        <p>
+                            Further improvements could include optimizing circuit placement and interconnect
+                            routing, as well as using logical effort and parametric simulations to select the
+                            number and sizes of the superbuffer stages. The latter would help balance propagation
+                            delay, switching power and silicon area. An RC extraction would also allow the effect
+                            of wire resistance to be evaluated beyond the C-only simulations used here.
+                        </p>
+                        <p class="fineprint">
+                            The final design was a collaborative effort between myself and three other students
+                            for ECE 482: Digital IC Design, Fall 2026. Figures and simulation data are from the
+                            final project report unless otherwise noted.
+                        </p>
+                        <div class="bottom-nav">
+                            <a class="button small" href="../projects.html">Back to Projects</a>
+                            <a class="button small" href="#main">Back to Top</a>
+                        </div>
+                    </div>
+                </section>
+            </article>
+            <footer id="footer">
+                <ul class="icons">
+                    <li><a class="icon brands fa-linkedin" href="https://www.linkedin.com/in/jyoukhana8580/"><span class="label">LinkedIn</span></a></li>
+                    <li><a class="icon brands fa-github" href="https://github.com/jyoukhana4"><span class="label">GitHub</span></a></li>
+                </ul>
+                <ul class="copyright">
+                    <li>&copy; John Youkhana</li>
+                    <li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+                </ul>
+            </footer>
+        </div>
+        <script src="../assets/js/jquery.min.js"></script>
+        <script src="../assets/js/jquery.scrollex.min.js"></script>
+        <script src="../assets/js/jquery.scrolly.min.js"></script>
+        <script src="../assets/js/browser.min.js"></script>
+        <script src="../assets/js/breakpoints.min.js"></script>
+        <script src="../assets/js/util.js"></script>
+        <script src="../assets/js/main.js"></script>
+    </body>
+</html>
